@@ -1,0 +1,170 @@
+import { useMemo, useState } from 'react';
+import { ChevronRight, Search, X } from 'lucide-react';
+import {
+  CATEGORIES,
+  TOOLS,
+  getCategoryBySlug,
+  searchTools,
+  type ToolCategory,
+} from '../config/tools.ts';
+import { Link } from '../context/RouterContext.tsx';
+import { usePageMetadata } from '../lib/seo.ts';
+import { ToolCard } from '../components/tools/ToolCard.tsx';
+
+export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
+  const category = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
+  const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'all'>(
+    category?.id ?? 'all',
+  );
+  const [query, setQuery] = useState('');
+
+  const effectiveCategory = category ? category.id : selectedCategory;
+
+  const filteredTools = useMemo(
+    () => searchTools(query, effectiveCategory),
+    [query, effectiveCategory],
+  );
+
+  const pageTitle = category
+    ? category.seo.title
+    : 'All Free Online Tools — PDF, Image, Text, Dev & Calculators | ToolSpace';
+  const pageDescription = category
+    ? category.seo.description
+    : 'Browse every working browser-based utility on ToolSpace for PDF documents, images, text analysis, JSON, QR codes, and calculations.';
+
+  usePageMetadata({
+    title: pageTitle,
+    description: pageDescription,
+    canonicalPath: category ? `/${category.slug}` : '/tools',
+  });
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      <div>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4"
+        >
+          <Link to="/" className="hover:text-slate-900 dark:hover:text-white">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          {category ? (
+            <>
+              <Link to="/tools" className="hover:text-slate-900 dark:hover:text-white">
+                All Tools
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="text-slate-900 dark:text-white font-medium">{category.name}</span>
+            </>
+          ) : (
+            <span className="text-slate-900 dark:text-white font-medium">All Tools</span>
+          )}
+        </nav>
+
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {category ? category.name : 'All Online Tools'}
+        </h1>
+        <p className="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+          {category
+            ? category.longDescription
+            : `All ${TOOLS.length} browser-based utilities ready to use without registration.`}
+        </p>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative flex-1 max-w-md">
+          <label htmlFor="catalog-search" className="sr-only">
+            Filter tools
+          </label>
+          <Search
+            className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            id="catalog-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              category ? `Search ${category.name.toLowerCase()}...` : 'Filter all tools...'
+            }
+            className="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear filter"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 tabular-nums">
+          {filteredTools.length} tool{filteredTools.length === 1 ? '' : 's'} shown
+        </span>
+      </div>
+
+      {!category && (
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-fit"
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('all')}
+            className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              selectedCategory === 'all'
+                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            All Categories
+          </button>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                selectedCategory === cat.id
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {cat.shortName}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {filteredTools.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
+          <p className="text-sm text-slate-700 dark:text-slate-200">
+            No tools match &ldquo;{query}&rdquo;.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setSelectedCategory('all');
+            }}
+            className="px-4 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

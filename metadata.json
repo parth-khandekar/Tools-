@@ -1,0 +1,6 @@
+{
+  "name": "ToolSpace",
+  "description": "Free, privacy-conscious browser-based online tools for PDF, images, text, developer utilities, and calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
