@@ -49,7 +49,7 @@ export async function getOrCreateUser(params: {
       .insert(userPreferences)
       .values({
         userId: userRow.id,
-        theme: 'system',
+        theme: 'light',
         language: 'en',
       })
       .onConflictDoNothing();
@@ -82,7 +82,7 @@ export async function getDashboardData(uid: string, email: string, name?: string
         .insert(userPreferences)
         .values({
           userId: userRow.id,
-          theme: 'system',
+          theme: 'light',
           language: 'en',
         })
         .onConflictDoNothing()
@@ -90,7 +90,7 @@ export async function getDashboardData(uid: string, email: string, name?: string
       preferences = createdPrefs[0] ?? {
         id: 0,
         userId: userRow.id,
-        theme: 'system',
+        theme: 'light',
         language: 'en',
         createdAt: new Date(),
         updatedAt: new Date(),

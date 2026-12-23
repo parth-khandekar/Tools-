@@ -37,7 +37,7 @@ export function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [fullName, setFullName] = useState('');
-  const [prefTheme, setPrefTheme] = useState<ThemeMode>('system');
+  const [prefTheme, setPrefTheme] = useState<ThemeMode>('light');
   const [prefLang, setPrefLang] = useState<'en' | 'es' | 'fr' | 'de'>('en');
   const [savingMsg, setSavingMsg] = useState<string | null>(null);
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
