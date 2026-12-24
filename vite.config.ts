@@ -4,9 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const isGhPages = mode === 'gh-pages' || process.env.GITHUB_PAGES === 'true';
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (mode === 'gh-pages' ? '/Tools-/' : '/');
+
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -26,7 +31,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          if (process.env.GITHUB_PAGES === 'true' && fs.existsSync(distDir)) {
+          if (isGhPages && fs.existsSync(distDir)) {
             const indexHtml = path.join(distDir, 'index.html');
             const fallbackHtml = path.join(distDir, '404.html');
             if (fs.existsSync(indexHtml)) {
