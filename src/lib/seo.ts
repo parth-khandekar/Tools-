@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { withBasePath } from '../context/routerUtils.ts';
 
 export interface PageMetaInput {
   title: string;
@@ -27,7 +28,11 @@ export function usePageMetadata(meta: PageMetaInput) {
     setMetaTag('property', 'og:description', meta.description);
     setMetaTag('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
 
-    const canonicalUrl = `${window.location.origin}${meta.canonicalPath}`;
+    const resolvedCanonicalPath = withBasePath(
+      meta.canonicalPath,
+      import.meta.env.BASE_URL || '/',
+    );
+    const canonicalUrl = `${window.location.origin}${resolvedCanonicalPath}`;
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement('link');

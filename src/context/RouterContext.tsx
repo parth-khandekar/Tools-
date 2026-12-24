@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { stripBasePath, withBasePath } from './routerUtils.ts';
 
 interface RouterContextValue {
   pathname: string;
@@ -6,29 +7,31 @@ interface RouterContextValue {
 }
 
 const RouterContext = createContext<RouterContextValue | null>(null);
+const BASE_URL = import.meta.env.BASE_URL || '/';
 
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [pathname, setPathname] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
-    return window.location.pathname || '/';
+    return stripBasePath(window.location.pathname || '/', BASE_URL);
   });
 
   useEffect(() => {
     const onPopState = () => {
-      setPathname(window.location.pathname || '/');
+      setPathname(stripBasePath(window.location.pathname || '/', BASE_URL));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((to: string) => {
-    const targetPath = to.startsWith('/') ? to : `/${to}`;
-    if (targetPath === window.location.pathname) {
+    const appPath = to.startsWith('/') ? to : `/${to}`;
+    const browserPath = withBasePath(appPath, BASE_URL);
+    if (browserPath === window.location.pathname) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    window.history.pushState({}, '', targetPath);
-    setPathname(targetPath);
+    window.history.pushState({}, '', browserPath);
+    setPathname(appPath);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -55,10 +58,11 @@ export function Link({
   to: string;
 }) {
   const { navigate } = useRouter();
+  const resolvedHref = withBasePath(to, BASE_URL);
 
   return (
     <a
-      href={to}
+      href={resolvedHref}
       className={className}
       onClick={(e) => {
         if (
