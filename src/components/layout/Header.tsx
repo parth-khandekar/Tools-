@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useRouter } from '../../context/RouterContext.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
+import { BrandLogo } from '../ui/BrandLogo.tsx';
 
 const NAV_LINKS = [
   { label: 'All Tools', to: '/tools' },
@@ -17,13 +18,14 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-blue-100/90 dark:border-[#1e294a] bg-white/95 dark:bg-[#070b1a]/95 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+          aria-label="Tool space by betify home"
+          className="whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-offset-4"
         >
-          ToolSpace
+          <BrandLogo />
         </Link>
 
         <nav

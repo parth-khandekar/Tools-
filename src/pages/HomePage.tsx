@@ -92,7 +92,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-16 sm:space-y-20">
-      <section className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-[#f7f9ff] to-[#eef2ff]/65 dark:from-slate-950 dark:via-slate-900/70 dark:to-slate-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div className="max-w-2xl">
             <h1

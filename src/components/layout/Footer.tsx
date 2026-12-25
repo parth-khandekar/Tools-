@@ -2,6 +2,7 @@ import { Monitor, Moon, Sun } from 'lucide-react';
 import { CATEGORIES, getFeaturedTools } from '../../config/tools.ts';
 import { Link } from '../../context/RouterContext.tsx';
 import { useTheme, type ThemeMode } from '../../context/ThemeContext.tsx';
+import { BrandLogo } from '../ui/BrandLogo.tsx';
 
 const THEME_OPTIONS: Array<{ value: ThemeMode; label: string; Icon: typeof Sun }> = [
   { value: 'light', label: 'Light', Icon: Sun },
@@ -14,15 +15,16 @@ export function Footer() {
   const popular = getFeaturedTools().slice(0, 6);
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
+    <footer className="border-t border-blue-100/90 dark:border-[#1e294a] bg-white dark:bg-[#070b1a] mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
             <Link
               to="/"
-              className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white inline-block"
+              aria-label="Tool space by betify home"
+              className="inline-block rounded-lg focus-visible:outline-offset-4"
             >
-              ToolSpace
+              <BrandLogo />
             </Link>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               Browser-first online utilities for PDF, images, text, developer tasks, and quick calculations without forced registration.

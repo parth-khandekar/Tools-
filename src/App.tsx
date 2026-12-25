@@ -63,7 +63,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <RouterProvider>
-          <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+          <div className="min-h-screen flex flex-col bg-[#f7f9ff] dark:bg-[#070b1a] text-slate-900 dark:text-slate-100">
             <Header />
             <main className="flex-1">
               <MainRouteView />

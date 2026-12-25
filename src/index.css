@@ -1,30 +1,44 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #e0e7ff;
+  --color-blue-200: #c7d2fe;
+  --color-blue-300: #a5b4fc;
+  --color-blue-400: #7088f8;
+  --color-blue-500: #4c62ee;
+  --color-blue-600: #394ee0;
+  --color-blue-700: #2b3bc4;
+  --color-blue-800: #22309b;
+  --color-blue-900: #1b287a;
+  --color-blue-950: #121b54;
+}
+
 :root {
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --surface-canvas: #f8fafc;
+  --surface-canvas: #f7f9ff;
   --surface-card: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border-hairline: #e2e8f0;
+  --surface-muted: #eef2ff;
+  --border-hairline: #e2e8f4;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --accent-primary: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent-primary: #394ee0;
+  --accent-hover: #2b3bc4;
 }
 
 .dark {
-  --surface-canvas: #020617;
-  --surface-card: #0f172a;
-  --surface-muted: #1e293b;
-  --border-hairline: #1e293b;
+  --surface-canvas: #070b1a;
+  --surface-card: #0e152b;
+  --surface-muted: #172142;
+  --border-hairline: #1e294a;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent-primary: #6378ff;
+  --accent-hover: #4c62ee;
 }
 
 @layer base {
