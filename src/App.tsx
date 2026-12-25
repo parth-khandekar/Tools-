@@ -1,6 +1,7 @@
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import { Link, RouterProvider, useRouter } from './context/RouterContext.tsx';
+import { usePageMetadata } from './lib/seo.ts';
 import { Header } from './components/layout/Header.tsx';
 import { Footer } from './components/layout/Footer.tsx';
 import { AuthModal } from './components/auth/AuthModal.tsx';
@@ -41,13 +42,24 @@ function MainRouteView() {
   if (cleanPath === '/privacy') return <PrivacyPage />;
   if (cleanPath === '/terms') return <TermsPage />;
 
+  return <NotFoundPage />;
+}
+
+function NotFoundPage() {
+  usePageMetadata({
+    title: 'Page Not Found | Bitify',
+    description: 'The requested page could not be found on Bitify.',
+    canonicalPath: '/',
+    noindex: true,
+  });
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center space-y-4">
       <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
         Page not found
       </h1>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        The page you requested does not exist on Tool space.
+        The page you requested does not exist on Bitify.
       </p>
       <Link
         to="/"

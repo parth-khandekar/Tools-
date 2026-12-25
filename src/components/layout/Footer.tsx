@@ -21,13 +21,13 @@ export function Footer() {
           <div className="space-y-3">
             <Link
               to="/"
-              aria-label="Tool space by bitify home"
+              aria-label="Bitify home"
               className="inline-block rounded-lg focus-visible:outline-offset-4"
             >
               <BrandLogo />
             </Link>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Browser-first online utilities for PDF, images, text, developer tasks, and quick calculations without forced registration.
+              Practical online tools for PDF files, images, text analysis, developer tasks, and quick calculations directly in your browser.
             </p>
             <div className="pt-2">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
@@ -106,7 +106,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <Link to="/about" className="hover:text-slate-900 dark:hover:text-white">
-                  About Tool space
+                  About Bitify
                 </Link>
               </li>
               <li>
@@ -134,8 +134,8 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} Tool space by bitify. Local browser utilities.</p>
-          <p>Files stay in your browser for local tools; optional accounts store preferences and usage metadata only.</p>
+          <p>© {new Date().getFullYear()} Bitify. Browser-based online tools.</p>
+          <p>Files are processed in your browser for current utilities; optional accounts store preferences and usage metadata only.</p>
         </div>
       </div>
     </footer>

@@ -1,9 +1,21 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, Search, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  FileText,
+  Image as ImageIcon,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+  Zap,
+} from 'lucide-react';
 import {
   CATEGORIES,
   TOOLS,
   getFeaturedTools,
+  getToolBySlug,
   getToolsByCategory,
   searchTools,
 } from '../config/tools.ts';
@@ -14,24 +26,34 @@ import { ToolIcon } from '../components/ui/ToolIcon.tsx';
 
 const HOME_FAQS = [
   {
-    question: 'Do I need an account to use Tool space?',
+    question: 'What is Bitify?',
     answer:
-      'No. Every public PDF, image, text, developer, and calculator tool works immediately for guests without registration. Signing in is completely optional if you want to save preferences and view tool activity history.',
+      'Bitify is an online tools platform that brings practical utilities for PDF files, images, text analysis, developer formatting, and calculations together in one place.',
+  },
+  {
+    question: 'What can I do with Bitify?',
+    answer:
+      'You can use the tools currently available on Bitify to compress PDF files, compress and convert images, merge, split, rotate, or export PDFs, resize and crop photos, format JSON, generate QR codes, count words, and calculate percentages. Supported formats, options, and file-size limits depend on the individual tool.',
+  },
+  {
+    question: 'Do I need to install an application?',
+    answer:
+      'No separate desktop application is required. Bitify tools run inside modern web browsers, though performance and memory limits can depend on your browser, device, and file size. Check each tool page for its format and size guidelines.',
+  },
+  {
+    question: 'Are Bitify tools free?',
+    answer:
+      'All public tools currently available on Bitify can be used directly in your browser without payment or mandatory registration. Check each individual tool page for supported formats, batch caps, and file-size limits.',
   },
   {
     question: 'Are my files uploaded to a server?',
     answer:
-      'No. All current tools process your files and text locally inside your web browser using Web APIs, pdf-lib, PDF.js, and Canvas. Your documents never leave your device during browser processing.',
+      'No. All 14 current tools process files and text locally inside your browser tab using standard Web APIs, pdf-lib, PDF.js, browser-image-compression, and HTML5 Canvas. If you choose to sign in to an optional account, Bitify stores only your profile, preferences, and tool activity metadata—never your file contents. Review our Privacy Policy for full details.',
   },
   {
-    question: 'What data does an optional account store?',
+    question: 'How do I get help?',
     answer:
-      'If you sign in, Tool space stores only your account profile, theme and language preferences, and basic activity metadata (tool name, status, and timestamp)—never your uploaded or generated files.',
-  },
-  {
-    question: 'Can I use Tool space on a phone or tablet?',
-    answer:
-      'Yes. Every page and tool interface is designed mobile-first with touch-friendly controls, clear file lists, and responsive layouts.',
+      'Visit our Contact page and include the tool you were using, the issue you encountered, and the browser or device involved. Please do not include passwords, payment details, or confidential documents.',
   },
 ];
 
@@ -41,7 +63,21 @@ export function HomePage() {
   const [activeIndex, setActiveIndex] = useState(-1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const featuredTools = useMemo(() => getFeaturedTools().slice(0, 6), []);
+  const popularTools = useMemo(() => {
+    const highlightedSlugs = [
+      'pdf-compressor',
+      'image-compressor',
+      'image-converter',
+      'image-to-pdf',
+      'pdf-to-image',
+      'merge-pdf',
+    ] as const;
+    const picked = highlightedSlugs
+      .map((slug) => getToolBySlug(slug))
+      .filter((t): t is NonNullable<typeof t> => Boolean(t));
+    return picked.length > 0 ? picked : getFeaturedTools().slice(0, 6);
+  }, []);
+
   const searchResults = useMemo(
     () => (query.trim().length > 0 ? searchTools(query).slice(0, 6) : []),
     [query],
@@ -53,23 +89,27 @@ export function HomePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Tool space by bitify',
-        url: origin,
+        name: 'Bitify',
+        url: `${origin}/`,
+        logo: `${origin}/logo-mark.png`,
       },
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Tool space by bitify',
-        url: origin,
+        name: 'Bitify',
+        url: `${origin}/`,
       },
     ];
   }, []);
 
   usePageMetadata({
-    title: 'Free Online Tools for PDF, Images & AI | ToolSpace',
+    title: 'Free Online PDF & Image Tools | Bitify',
     description:
-      'Free online tools to convert, compress, organize, and simplify your files and everyday work right in your browser.',
+      'Discover useful online tools with Bitify. Compress PDF files, optimize images, convert files and simplify everyday digital tasks with easy-to-use online utilities.',
     canonicalPath: '/',
+    ogTitle: 'Bitify – Simple Online Tools for Everyday Digital Tasks',
+    ogDescription:
+      'Explore practical tools for PDF files, images and more. Complete everyday digital tasks with Bitify.',
     structuredData,
   });
 
@@ -94,21 +134,42 @@ export function HomePage() {
     <div className="space-y-16 sm:space-y-20">
       <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-[#f7f9ff] to-[#eef2ff]/65 dark:from-slate-950 dark:via-slate-900/70 dark:to-slate-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3">
+              ONLINE TOOLS, MADE SIMPLE
+            </p>
             <h1
-              className="font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]"
-              style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)' }}
+              className="font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
-              Everyday tasks. Made easier.
+              Simple Online Tools for PDF, Images and Everyday Tasks
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              Free online tools to convert, compress, organize, and simplify your files and everyday work—processed locally in your browser.
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Bitify brings useful digital tools together in one place. Compress PDF files, reduce image sizes and convert files with straightforward tools designed to make everyday tasks easier. Choose a tool, follow a few simple steps and get a result you can use.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                to="/tools"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-xs"
+              >
+                Explore All Tools
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/pdf-tools"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-500/60 transition-colors"
+              >
+                Browse PDF Tools
+              </Link>
+            </div>
+            <p className="mt-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              No complicated setup. Just practical tools for everyday tasks.
             </p>
           </div>
 
           <div className="mt-8 max-w-2xl relative">
             <label htmlFor="home-tool-search" className="sr-only">
-              Search for a tool
+              Search for a Bitify tool
             </label>
             <div className="relative">
               <Search
@@ -124,7 +185,7 @@ export function HomePage() {
                   setActiveIndex(-1);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search for a tool (e.g. reduce photo size, merge pdf, json)..."
+                placeholder="Search for a tool (e.g. compress pdf, image compressor, image converter)..."
                 aria-autocomplete="list"
                 aria-controls="home-search-results"
                 className="w-full pl-12 pr-11 py-3.5 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs focus:border-blue-600"
@@ -212,11 +273,12 @@ export function HomePage() {
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               <span>Quick start:</span>
               {[
-                { label: 'Image to PDF', to: '/tools/image-to-pdf' },
+                { label: 'PDF Compressor', to: '/tools/pdf-compressor' },
                 { label: 'Image Compressor', to: '/tools/image-compressor' },
+                { label: 'Image Converter', to: '/tools/image-converter' },
+                { label: 'Image to PDF', to: '/tools/image-to-pdf' },
                 { label: 'Word Counter', to: '/tools/word-counter' },
                 { label: 'JSON Formatter', to: '/tools/json-formatter' },
-                { label: 'QR Code Generator', to: '/tools/qr-code-generator' },
               ].map((shortcut) => (
                 <Link
                   key={shortcut.to}
@@ -235,10 +297,10 @@ export function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Popular Tools
+              Popular Online Tools
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Ready to run directly in your browser—no sign-up needed.
+              Start with a tool for the task you need to complete. Choose a PDF or image utility below to open its dedicated workspace.
             </p>
           </div>
           <Link
@@ -250,9 +312,85 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {featuredTools.map((tool) => (
+          {popularTools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <FileText className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+              Useful Tools for PDF Files
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              PDF files are convenient for sharing documents, but large files can be difficult to upload, send or store. Bitify&apos;s PDF tools are designed to help with common document tasks, starting with PDF compression. Select the tool that matches your task and follow the instructions shown on its page.
+            </p>
+          </div>
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            <Link
+              to="/tools/pdf-compressor"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Compress PDF online
+            </Link>
+            <Link
+              to="/tools/image-to-pdf"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Convert images to PDF
+            </Link>
+            <Link
+              to="/tools/pdf-to-image"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Export PDF to images
+            </Link>
+            <Link
+              to="/pdf-tools"
+              className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+            >
+              Explore PDF tools
+            </Link>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+              <ImageIcon className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+              Practical Tools for Your Images
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Image files can become large when they contain high-resolution photos or detailed graphics. Use Bitify&apos;s image tools to prepare supported images for websites, online forms, email and everyday sharing. Choose the output settings you need and check the result before downloading.
+            </p>
+          </div>
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            <Link
+              to="/tools/image-compressor"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Compress images online
+            </Link>
+            <Link
+              to="/tools/image-converter"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Convert image formats
+            </Link>
+            <Link
+              to="/image-tools"
+              className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+            >
+              Explore image tools
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -262,7 +400,7 @@ export function HomePage() {
             Browse by Category
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Explore focused toolsets built for documents, photos, writing, code, and everyday math.
+            Explore focused toolsets built for documents, images, writing, code, and everyday math.
           </p>
         </div>
 
@@ -325,82 +463,119 @@ export function HomePage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            How Tool space Works
+            How Bitify Works
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
               <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                01. Choose a utility
+                01. Choose a tool
               </p>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                Open any tool directly
+                Open your workspace
               </h3>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Search by task or browse by category. No account wall or email confirmation blocks your workflow.
+                Open the tool that matches the task you want to complete.
               </p>
             </div>
             <div>
               <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                02. Process locally
+                02. Add your file
               </p>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                Files stay in your browser
+                Select supported input
               </h3>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Images, PDFs, text, and JSON are processed in client memory using standard Web APIs—nothing is uploaded.
+                Select a supported file from your device. Check the tool page for file type and size limits.
               </p>
             </div>
             <div>
               <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">
-                03. Save and move on
+                03. Choose your settings
               </p>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                Download and clear state
+                Adjust available options
               </h3>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Download your finished file immediately, or reset the workspace to release temporary browser memory.
+                Where settings are available, choose the output format, compression level, dimensions, or quality that suits your needs.
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">
+                04. Review and download
+              </p>
+              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                Verify before saving
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Check the processed result. When it meets your needs, download the output file to your device.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-            Privacy by default
-          </h3>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Browser-based processing ensures sensitive contracts, receipts, and photos are not transmitted to external storage.
-          </p>
-        </div>
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Why Use Bitify?
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              Tools for common tasks
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Find practical utilities for working with documents, images, text, JSON, and everyday math in one place.
+            </p>
+          </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-            Fast, lightweight pages
-          </h3>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Heavy PDF and image libraries load on demand only when you open the specific tool that needs them.
-          </p>
-        </div>
+          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <SlidersHorizontal
+              className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3"
+              aria-hidden="true"
+            />
+            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              Clear controls
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Use straightforward options and instructions to understand what each tool will do.
+            </p>
+          </div>
 
-        <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-            Optional account sync
-          </h3>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Sign in whenever you want to keep theme preferences and a private log of which tools you used—never file contents.
-          </p>
+          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              Review your result
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Check the output size and preview before downloading so you can decide whether it is suitable for your needs.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+              Access from your browser
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Open Bitify on a supported desktop or mobile browser without needing a separate desktop application, provided your device and browser support the tool.
+            </p>
+          </div>
         </div>
       </section>
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
-          Frequently Asked Questions
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            Frequently Asked Questions
+          </h2>
+          <Link
+            to="/faq"
+            className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            Read frequently asked questions
+          </Link>
+        </div>
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-800">
           {HOME_FAQS.map((item, idx) => {
             const isOpen = openFaq === idx;
@@ -421,13 +596,61 @@ export function HomePage() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {item.answer}
+                  <div className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+                    <p>{item.answer}</p>
+                    {item.question === 'Are my files uploaded to a server?' && (
+                      <p>
+                        <Link
+                          to="/privacy"
+                          className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                        >
+                          Read our Privacy Policy
+                        </Link>
+                      </p>
+                    )}
+                    {item.question === 'How do I get help?' && (
+                      <p>
+                        <Link
+                          to="/contact"
+                          className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                        >
+                          Contact Bitify
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="rounded-2xl border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-br from-blue-50/80 to-indigo-50/60 dark:from-blue-950/30 dark:to-slate-900 p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              Find the Right Tool for Your Next Task
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Explore Bitify&apos;s available PDF and image utilities and choose the tool that helps you get your task done.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <Link to="/about" className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
+                About Bitify
+              </Link>
+              <Link to="/contact" className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
+                Contact Bitify
+              </Link>
+            </div>
+          </div>
+          <Link
+            to="/tools"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors shrink-0"
+          >
+            Browse All Tools
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>

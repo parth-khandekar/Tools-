@@ -21,17 +21,17 @@ export function BrandLogo({ size = 'md' }: BrandLogoProps) {
       <span className="flex flex-col leading-none">
         <span
           className={`font-display font-bold tracking-tight text-[#060d3d] dark:text-white ${
-            isSmall ? 'text-base' : 'text-[17px]'
+            isSmall ? 'text-base' : 'text-[18px]'
           }`}
         >
-          Tool space
+          Bitify
         </span>
         <span
           className={`font-medium tracking-tight text-[#64749c] dark:text-slate-400 mt-0.5 ${
             isSmall ? 'text-[10px]' : 'text-[11px]'
           }`}
         >
-          by bitify
+          Online Tools
         </span>
       </span>
     </span>

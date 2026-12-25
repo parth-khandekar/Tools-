@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { adminAuth } from '../lib/firebase-admin.ts';
+import { adminAuth, firebaseProjectId } from '../lib/firebase-admin.ts';
 import { verifySessionToken } from '../lib/passwordAuth.ts';
 import { findUserByUid } from '../db/queries.ts';
 
@@ -27,6 +27,10 @@ async function resolveBearerUser(token: string): Promise<AuthenticatedUser | nul
       name: dbUser.fullName || session.name,
       picture: dbUser.avatarUrl ?? undefined,
     };
+  }
+
+  if (!firebaseProjectId) {
+    return null;
   }
 
   try {

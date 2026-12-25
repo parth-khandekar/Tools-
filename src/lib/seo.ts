@@ -5,6 +5,8 @@ export interface PageMetaInput {
   title: string;
   description: string;
   canonicalPath: string;
+  ogTitle?: string;
+  ogDescription?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -23,16 +25,25 @@ export function usePageMetadata(meta: PageMetaInput) {
       tag.content = content;
     };
 
-    setMetaTag('name', 'description', meta.description);
-    setMetaTag('property', 'og:title', meta.title);
-    setMetaTag('property', 'og:description', meta.description);
-    setMetaTag('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
-
     const resolvedCanonicalPath = withBasePath(
       meta.canonicalPath,
       import.meta.env.BASE_URL || '/',
     );
     const canonicalUrl = `${window.location.origin}${resolvedCanonicalPath}`;
+    const socialTitle = meta.ogTitle ?? meta.title;
+    const socialDescription = meta.ogDescription ?? meta.description;
+
+    setMetaTag('name', 'description', meta.description);
+    setMetaTag('property', 'og:site_name', 'Bitify');
+    setMetaTag('property', 'og:type', 'website');
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:title', socialTitle);
+    setMetaTag('property', 'og:description', socialDescription);
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:title', socialTitle);
+    setMetaTag('name', 'twitter:description', socialDescription);
+    setMetaTag('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
+
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement('link');
@@ -41,7 +52,12 @@ export function usePageMetadata(meta: PageMetaInput) {
     }
     canonical.href = canonicalUrl;
 
-    const scriptId = 'toolspace-jsonld';
+    const staleScript = document.getElementById('toolspace-jsonld');
+    if (staleScript) {
+      staleScript.remove();
+    }
+
+    const scriptId = 'bitify-jsonld';
     let jsonLdScript = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (meta.structuredData) {
       if (!jsonLdScript) {
@@ -54,5 +70,14 @@ export function usePageMetadata(meta: PageMetaInput) {
     } else if (jsonLdScript) {
       jsonLdScript.remove();
     }
-  }, [meta.title, meta.description, meta.canonicalPath, meta.noindex, meta.structuredData]);
+  }, [
+    meta.title,
+    meta.description,
+    meta.canonicalPath,
+    meta.ogTitle,
+    meta.ogDescription,
+    meta.noindex,
+    meta.structuredData,
+  ]);
 }
+

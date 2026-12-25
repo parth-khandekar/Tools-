@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { analyzeText, transformTextCase } from './wordCounterUtils.ts';
 
 test('analyzeText counts words, characters, sentences, paragraphs, and reading time', () => {
-  const sample = 'ToolSpace helps students convert files.\n\nFast browser utilities work offline too!';
+  const sample = 'Bitify helps students convert files.\n\nFast browser utilities work offline too!';
   const stats = analyzeText(sample);
   assert.equal(stats.words, 11);
   assert.equal(stats.sentences, 2);

@@ -27,15 +27,40 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
 
   const pageTitle = category
     ? category.seo.title
-    : 'All Free Online Tools — PDF, Image, Text, Dev & Calculators | ToolSpace';
+    : 'All Online Tools – PDF, Image, Text & Calculators | Bitify';
   const pageDescription = category
     ? category.seo.description
-    : 'Browse every working browser-based utility on ToolSpace for PDF documents, images, text analysis, JSON, QR codes, and calculations.';
+    : 'Browse every working browser-based utility on Bitify for PDF documents, images, text analysis, JSON formatting, QR codes, and calculations.';
+
+  const structuredData = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const itemListElement = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      ...(category
+        ? [
+            { '@type': 'ListItem', position: 2, name: 'All Tools', item: `${origin}/tools` },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: category.name,
+              item: `${origin}/${category.slug}`,
+            },
+          ]
+        : [{ '@type': 'ListItem', position: 2, name: 'All Tools', item: `${origin}/tools` }]),
+    ];
+
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement,
+    };
+  }, [category]);
 
   usePageMetadata({
     title: pageTitle,
     description: pageDescription,
     canonicalPath: category ? `/${category.slug}` : '/tools',
+    structuredData,
   });
 
   return (
@@ -68,7 +93,7 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
         <p className="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
           {category
             ? category.longDescription
-            : `All ${TOOLS.length} browser-based utilities ready to use without registration.`}
+            : `All ${TOOLS.length} browser-based utilities on Bitify, ready to run directly in your browser.`}
         </p>
       </div>
 

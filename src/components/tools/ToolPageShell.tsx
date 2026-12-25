@@ -27,15 +27,21 @@ export function ToolPageShell({
 
   const structuredData = useMemo(() => {
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const pageTitle = tool.h1 ?? tool.name;
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: tool.name,
+        name: pageTitle,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any (Web Browser)',
         description: tool.seo.description,
         url: `${origin}/tools/${tool.slug}`,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Bitify',
+          url: `${origin}/`,
+        },
       },
       {
         '@context': 'https://schema.org',
@@ -126,7 +132,7 @@ export function ToolPageShell({
           </div>
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {tool.name}
+              {tool.h1 ?? tool.name}
             </h1>
             <p className="mt-1.5 text-base text-slate-600 dark:text-slate-300 max-w-2xl">
               {tool.description}
@@ -190,11 +196,51 @@ export function ToolPageShell({
         </section>
       </div>
 
+      {tool.editorialSections && tool.editorialSections.length > 0 && (
+        <div className="space-y-8 pt-2">
+          {tool.editorialSections.map((section) => (
+            <section key={section.heading} className="space-y-3">
+              <h2 className="font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
+                {section.heading}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {section.body}
+              </p>
+              {section.subsections && section.subsections.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                  {section.subsections.map((sub) => (
+                    <div
+                      key={sub.heading}
+                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+                    >
+                      <h3 className="font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                        {sub.heading}
+                      </h3>
+                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {sub.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      )}
+
       {tool.faqs.length > 0 && (
         <section className="pt-2">
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-4">
-            Frequently Asked Questions
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+            <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+              Frequently Asked Questions
+            </h2>
+            <Link
+              to="/faq"
+              className="text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Read frequently asked questions
+            </Link>
+          </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-800">
             {tool.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
@@ -223,6 +269,32 @@ export function ToolPageShell({
               );
             })}
           </div>
+        </section>
+      )}
+
+      {tool.cta && (
+        <section className="rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+              {tool.cta.heading}
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              {tool.cta.body}
+            </p>
+          </div>
+          {tool.crossLinks && tool.crossLinks.length > 0 && (
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {tool.crossLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

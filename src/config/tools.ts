@@ -21,9 +21,24 @@ export interface ToolFAQItem {
   answer: string;
 }
 
+export interface ToolEditorialSection {
+  heading: string;
+  body: string;
+  subsections?: Array<{
+    heading: string;
+    body: string;
+  }>;
+}
+
+export interface ToolCrossLink {
+  label: string;
+  to: string;
+}
+
 export interface ToolDefinition {
   slug: ToolSlug;
   name: string;
+  h1?: string;
   category: ToolCategory;
   description: string;
   audience: string;
@@ -40,8 +55,14 @@ export interface ToolDefinition {
   };
   howToSteps: string[];
   limitations: string[];
+  editorialSections?: ToolEditorialSection[];
   faqs: ToolFAQItem[];
   relatedTools: ToolSlug[];
+  crossLinks?: ToolCrossLink[];
+  cta?: {
+    heading: string;
+    body: string;
+  };
 }
 
 export const CATEGORIES: CategoryDefinition[] = [
@@ -50,14 +71,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'pdf-tools',
     name: 'PDF Tools',
     shortName: 'PDF',
-    description: 'Create, merge, split, rotate, and render PDF pages directly in your browser.',
+    description: 'Create, merge, split, rotate, compress, and export PDF pages directly in your browser.',
     longDescription:
-      'Handle everyday document tasks without uploading private files. Combine reports, extract specific page ranges, fix scanned page orientation, or render PDF pages as crisp PNG and JPG images locally.',
+      'Handle everyday PDF workflows locally in your web browser. Compress oversized PDFs, combine documents, extract page ranges, rotate sideways scans, or convert between PDFs and images.',
     icon: 'FileText',
     seo: {
-      title: 'Free Online PDF Tools — Merge, Split, Rotate & Convert | ToolSpace',
+      title: 'Online PDF Tools – Compress, Merge, Split & Export | Bitify',
       description:
-        'Convert images to PDF, merge or split documents, rotate pages, and export PDFs to PNG or JPG locally in your browser.',
+        'Compress PDF files, combine images into PDF, merge or split documents, rotate pages, and export PDFs to PNG or JPG in your browser with Bitify.',
     },
   },
   {
@@ -65,14 +86,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'image-tools',
     name: 'Image Tools',
     shortName: 'Image',
-    description: 'Compress, resize, convert, and crop photos with real-time browser previews.',
+    description: 'Compress, resize, convert, and crop supported images with browser previews.',
     longDescription:
-      'Optimize photos for web uploads, school portals, and social media. Reduce file sizes, resize exact pixel dimensions, crop to clean aspect ratios, and convert between PNG, JPG, and WebP.',
+      'Prepare images for websites, online forms, and sharing. Reduce image file sizes, resize pixel dimensions, crop to aspect ratios, and convert between PNG, JPG, and WebP in your browser.',
     icon: 'Image',
     seo: {
-      title: 'Free Online Image Tools — Compress, Resize, Crop & Convert | ToolSpace',
+      title: 'Online Image Tools – Compress, Resize, Crop & Convert | Bitify',
       description:
-        'Compress photos, resize dimensions, crop aspect ratios, and convert PNG, JPG, and WebP images right in your browser.',
+        'Compress photos, resize dimensions, crop aspect ratios, and convert PNG, JPG, and WebP images locally in your browser with Bitify.',
     },
   },
   {
@@ -80,14 +101,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'text-tools',
     name: 'Text Tools',
     shortName: 'Text',
-    description: 'Count words, characters, reading time, and inspect text structure instantly.',
+    description: 'Count words, characters, reading time, and inspect text structure in real time.',
     longDescription:
-      'Analyze essays, articles, and copy blocks with instant statistics for word count, character limits, sentences, paragraphs, reading time, and top repeated keywords.',
+      'Analyze essays, articles, and copy blocks with instant statistics for word count, character counts, sentences, paragraphs, estimated reading time, and formatting cleanups.',
     icon: 'AlignLeft',
     seo: {
-      title: 'Free Online Text Tools — Word & Character Counter | ToolSpace',
+      title: 'Online Text Tools – Word & Character Counter | Bitify',
       description:
-        'Count words, characters, sentences, paragraphs, and estimated reading time in real time without sending your text anywhere.',
+        'Count words, characters, sentences, paragraphs, and estimated reading time locally in your browser with Bitify.',
     },
   },
   {
@@ -97,12 +118,12 @@ export const CATEGORIES: CategoryDefinition[] = [
     shortName: 'Developer',
     description: 'Format and validate JSON payloads and generate customizable QR codes.',
     longDescription:
-      'Fast, zero-tracking utilities for developers and makers. Pretty-print or minify JSON with clear syntax error locations, and generate crisp PNG or SVG QR codes with custom error correction.',
+      'Browser-based utilities for developers and makers. Pretty-print or minify JSON with clear syntax error locations, and generate PNG or SVG QR codes with custom error correction.',
     icon: 'Code2',
     seo: {
-      title: 'Free Online Developer Tools — JSON Formatter & QR Generator | ToolSpace',
+      title: 'Online Developer Tools – JSON Formatter & QR Generator | Bitify',
       description:
-        'Format and validate JSON data or generate downloadable PNG and SVG QR codes locally in your browser.',
+        'Format and validate JSON data or generate downloadable PNG and SVG QR codes locally in your browser with Bitify.',
     },
   },
   {
@@ -110,14 +131,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'calculators',
     name: 'Calculators',
     shortName: 'Calculators',
-    description: 'Calculate percentages, percentage change, discounts, and tax amounts cleanly.',
+    description: 'Calculate percentages, percentage change, discounts, and tax amounts clearly.',
     longDescription:
-      'Solve everyday math in seconds with transparent formulas for percentage shares, growth or reduction rates, final sale prices after discounts, and tax additions.',
+      'Solve everyday percentage math with transparent formulas for percentage shares, increase or decrease rates, sale prices after discounts, and tax additions.',
     icon: 'Calculator',
     seo: {
-      title: 'Free Online Calculators — Percentage, Discount & Tax | ToolSpace',
+      title: 'Online Calculators – Percentage, Discount & Tax | Bitify',
       description:
-        'Compute percentages, percentage increases or decreases, discounts, and tax amounts accurately in your browser.',
+        'Compute percentages, percentage increases or decreases, discounts, and tax amounts accurately in your browser with Bitify.',
     },
   },
 ];
@@ -137,9 +158,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Image to PDF Converter — Free Browser Tool | ToolSpace',
+      title: 'Image to PDF Converter – Free Browser Tool | Bitify',
       description:
-        'Convert JPG and PNG images into a PDF document locally in your browser. Reorder pages, pick A4 or Letter sizing, and download immediately.',
+        'Convert JPG and PNG images into a PDF document locally in your browser with Bitify. Reorder pages, pick A4 or Letter sizing, and download immediately.',
     },
     howToSteps: [
       'Select or drop one or more PNG or JPG images into the uploader.',
@@ -179,9 +200,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Merge PDF Files Online — Free & Private | ToolSpace',
+      title: 'Merge PDF Files Online – Combine Documents | Bitify',
       description:
-        'Combine multiple PDF files into a single ordered PDF directly in your browser without uploading documents.',
+        'Combine multiple PDF files into a single ordered PDF directly in your browser with Bitify.',
     },
     howToSteps: [
       'Add two or more PDF files from your device.',
@@ -221,9 +242,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Split PDF Online — Extract Pages & Ranges | ToolSpace',
+      title: 'Split PDF Online – Extract Pages & Ranges | Bitify',
       description:
-        'Extract custom page ranges into a new PDF or split every page into individual PDFs packaged in a ZIP archive.',
+        'Extract custom page ranges into a new PDF or split every page into individual PDFs packaged in a ZIP archive with Bitify.',
     },
     howToSteps: [
       'Select a PDF document to inspect its total page count.',
@@ -244,7 +265,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: 'What format is used when splitting all pages?',
         answer:
-          'When splitting every page into its own PDF, ToolSpace packages all individual files into a single convenient ZIP download.',
+          'When splitting every page into its own PDF, Bitify packages all individual files into a single convenient ZIP download.',
       },
     ],
     relatedTools: ['merge-pdf', 'rotate-pdf', 'pdf-to-image'],
@@ -263,9 +284,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Rotate PDF Pages Online — Free Browser Tool | ToolSpace',
+      title: 'Rotate PDF Pages Online – Fix Orientation | Bitify',
       description:
-        'Rotate all pages or selected page ranges in a PDF by 90, 180, or 270 degrees directly in your browser.',
+        'Rotate all pages or selected page ranges in a PDF by 90, 180, or 270 degrees directly in your browser with Bitify.',
     },
     howToSteps: [
       'Upload the PDF document you want to reorient.',
@@ -305,9 +326,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'PDF to PNG & JPG Converter — Free Online Tool | ToolSpace',
+      title: 'PDF to PNG & JPG Converter – Export Pages | Bitify',
       description:
-        'Convert PDF pages to high-resolution PNG or JPG images locally in your browser. Preview every page and download individually or as a ZIP.',
+        'Convert PDF pages to high-resolution PNG or JPG images locally in your browser with Bitify. Preview every page and download individually or as a ZIP.',
     },
     howToSteps: [
       'Select a PDF file from your device.',
@@ -336,11 +357,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: 'pdf-compressor',
     name: 'PDF Compressor',
+    h1: 'Compress PDF Online',
     category: 'pdf',
     description:
-      'Reduce PDF file size in your browser with independent target-size reduction and image quality controls.',
+      "Reduce the file size of a PDF with Bitify's online PDF compressor. Add your PDF, choose the available compression settings, and review the resulting file size and readability before downloading.",
     audience:
-      'Students, legal/finance teams, and anyone submitting PDFs under strict portal or email size limits.',
+      'Students, office teams, and anyone submitting PDF documents under file-size limits.',
     keywords: [
       'compress pdf',
       'reduce pdf size',
@@ -356,46 +378,103 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'PDF Compressor — Reduce PDF File Size & Control Quality | ToolSpace',
+      title: 'Compress PDF Online – Reduce PDF File Size | Bitify',
       description:
-        'Compress PDF files locally in your browser. Control exact percentage reduction or target KB/MB size independently from image quality while preserving selectable text.',
+        'Compress a PDF online with Bitify. Choose available compression settings, reduce file size and review the output before downloading your optimized PDF.',
     },
     howToSteps: [
-      'Drop or browse a PDF document to inspect its page count, size, and embedded images.',
-      'Choose a preset or set your desired reduction percentage / target KB or MB output size.',
-      'Set your acceptable quality compromise level (10 to 100) and expand Advanced Settings if needed.',
-      'Click Compress PDF, compare before-and-after byte savings, and download your file.',
+      'Open the PDF compressor and choose or drop a PDF from your device (up to 100 MB).',
+      'Select a compression preset (High Quality, Balanced, or Maximum Compression), set a percentage reduction, or enter a target size in KB or MB.',
+      'Set your minimum image quality level (10 to 100) and expand Advanced Settings if you want to adjust DPI cap or metadata removal.',
+      'Click Compress PDF and wait for browser processing to finish.',
+      'Review the resulting file size and inspect the document for readability before downloading.',
     ],
     limitations: [
-      'Processes PDFs up to 100 MB directly in browser memory without uploading documents.',
-      'Text-only and vector-only PDFs shrink primarily via stream deflation and metadata cleanup; without embedded raster photos, extreme target cuts may not be reachable while preserving selectable text.',
+      'Accepts valid PDF files up to 100 MB directly in browser memory without uploading documents to external servers.',
+      'A target file size or percentage cut is treated as a goal rather than a guarantee; actual savings depend on embedded images, fonts, and existing compression.',
+      'Text-only and vector-only PDFs compress primarily through stream deflation and optional metadata cleanup, so large size cuts may not be reachable while preserving selectable text.',
       'Password-protected or encrypted PDFs must be unlocked before compression.',
+    ],
+    editorialSections: [
+      {
+        heading: 'Reduce PDF File Size for Easier Sharing',
+        body: "Large PDF files can be difficult to attach to emails, upload to online forms, or share with other people. PDF compression reduces the amount of data stored in a document so the file can be easier to transfer and manage. The amount of reduction depends on the PDF's contents, including its images, fonts, and existing compression.",
+      },
+      {
+        heading: 'Choose the Compression Setting That Fits Your Document',
+        body: 'The best compression setting depends on how you plan to use the PDF. A document containing mostly text responds differently from a scanned document made up of images. Stronger compression and lower quality floors can reduce image detail, so review the output before replacing or sharing your original file.',
+        subsections: [
+          {
+            heading: 'For documents with mostly text',
+            body: 'Keep selectable text and vector graphics preservation enabled and start with High Quality or Balanced, checking that text, tables, and small characters remain clear.',
+          },
+          {
+            heading: 'For scanned documents and image-heavy PDFs',
+            body: 'Compare the compressed output carefully. Recompressing embedded images or lowering the DPI cap reduces resolution or JPEG quality, which can make photographs, diagrams, or fine print less sharp.',
+          },
+          {
+            heading: 'When a specific upload limit applies',
+            body: 'Check the maximum file size accepted by the website or form. Entering a target KB or MB value helps guide multi-pass DPI optimization toward that limit, though the final output size depends on the original PDF and your quality floor.',
+          },
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'Will compressing my PDF erase selectable text or hyperlinks?',
+        question: 'How do I compress a PDF online?',
         answer:
-          'No. By default, ToolSpace recompresses embedded raster images and internal streams in place while preserving selectable text, fonts, links, and vector graphics.',
+          'Choose a PDF, pick a compression preset or adjust the percentage reduction, target size, and quality controls, run compression, and download the result after checking the output size.',
       },
       {
-        question: 'How do target file size and quality work together?',
+        question: 'Can I choose how much to compress my PDF?',
         answer:
-          'You control both independently. Target size guides multi-pass DPI and stream optimization, while the quality slider sets the minimum visual quality floor so images are never degraded beyond your limit.',
+          'Yes. You can pick High Quality, Balanced, or Maximum Compression presets, set a custom reduction percentage (1%–99%) or target size in KB/MB, and independently set a minimum image quality score from 10 to 100.',
       },
       {
-        question: 'Are my PDFs uploaded to a server?',
+        question: 'Will compressing a PDF reduce its quality?',
         answer:
-          'No. Document analysis and compression run locally in your browser using pdfjs-dist, pdf-lib, CompressionStream, and the HTML5 Canvas API.',
+          'It can. When embedded images are recompressed or downscaled by DPI cap, image sharpness and photographic detail can be reduced. Selectable text and vector graphics remain preserved unless you disable preservation and enable page rasterization.',
+      },
+      {
+        question: 'Can every PDF be reduced to a specific target size?',
+        answer:
+          'No. The achievable file size depends on the original PDF, how many embedded images it contains, and your chosen quality floor. A target size guides compression rather than guaranteeing an exact byte count.',
+      },
+      {
+        question: 'Does the compressed PDF replace my original file?',
+        answer:
+          'No. Downloading creates a separate compressed PDF file so you can keep your original until you confirm the result meets your needs.',
+      },
+      {
+        question: 'Which PDF files are supported?',
+        answer:
+          'The tool accepts valid, unencrypted PDF files up to 100 MB directly in the upload area.',
+      },
+      {
+        question: 'Are my PDF files stored on a server?',
+        answer:
+          'No. Bitify processes PDF documents locally inside your browser tab using pdfjs-dist, pdf-lib, CompressionStream, and Canvas APIs without uploading files.',
       },
     ],
     relatedTools: ['merge-pdf', 'split-pdf', 'image-compressor'],
+    crossLinks: [
+      { label: 'Image compressor', to: '/tools/image-compressor' },
+      { label: 'Merge PDF', to: '/tools/merge-pdf' },
+      { label: 'Read frequently asked questions', to: '/faq' },
+    ],
+    cta: {
+      heading: 'Make Your PDF Easier to Share',
+      body: 'Choose a PDF above, select the compression preset or settings that suit your document, and review the compressed result.',
+    },
   },
   {
     slug: 'image-compressor',
     name: 'Image Compressor',
+    h1: 'Compress Images Online',
     category: 'image',
-    description: 'Reduce photo file size while keeping crisp visual quality and clear savings.',
-    audience: 'Creators, developers, and students meeting upload size limits.',
+    description:
+      "Make image files smaller with Bitify's online image compressor. Add a PNG, JPG, or WebP image, adjust quality, max dimensions, or output format, and review the compressed result before downloading.",
+    audience: 'Creators, developers, and students preparing smaller images for websites, forms, and sharing.',
     keywords: [
       'reduce photo size',
       'compress jpg',
@@ -411,33 +490,88 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Image Compressor — Reduce Photo File Size Online | ToolSpace',
+      title: 'Compress Images Online – Reduce Image Size | Bitify',
       description:
-        'Compress JPG, PNG, and WebP images right in your browser. Compare original and compressed file sizes before downloading.',
+        'Compress images online with Bitify. Reduce supported image file sizes, adjust available quality settings and review the result before downloading.',
     },
     howToSteps: [
-      'Drop or choose an image (PNG, JPG, or WebP).',
-      'Adjust quality level and optional maximum width/height.',
-      'Click Compress Image to process locally and view exact byte savings.',
-      'Download the optimized image.',
+      'Open the image compressor and choose or drop a PNG, JPG, or WebP image (up to 25 MB).',
+      'Adjust the Quality slider (20%–95%), Max Width / Height limit, and Output Format (Same as input, WebP, JPG, or PNG).',
+      'Click Compress Image and wait for browser processing to finish.',
+      'Compare the output file size savings and inspect the compressed preview.',
+      'Download the compressed image when you are satisfied with the result.',
     ],
     limitations: [
-      'Supports images up to 25 MB.',
-      'Lossless PNG files with many colors compress much further when output as WebP or JPG.',
+      'Accepts PNG, JPG / JPEG, and WebP files up to 25 MB.',
+      'Lossy compression (JPG and WebP) reduces file size by discarding some visual detail; inspecting text and edges is recommended.',
+      'Exact target byte sizes are not guaranteed; final output size depends on the source image, pixel dimensions, quality setting, and format.',
+    ],
+    editorialSections: [
+      {
+        heading: 'Reduce Image File Size for Websites and Sharing',
+        body: 'Large image files can take longer to upload and add unnecessary weight to webpages or form attachments. Image compression reduces file size by optimizing image data and optionally capping pixel dimensions. The final result depends on the original image, file format, dimensions, and selected quality setting.',
+      },
+      {
+        heading: 'Choose the Right Image Quality',
+        body: 'A smaller file is not always the best result. Lower quality settings can reduce file size substantially, but lossy compression may introduce visible artifacts around text, edges, and fine textures. Compare the preview with your original before replacing it.',
+        subsections: [
+          {
+            heading: 'For website images',
+            body: 'Choose a Max Width / Height cap (such as 1920 px, 1280 px, or 800 px) suited to where the image appears instead of keeping oversized camera dimensions.',
+          },
+          {
+            heading: 'For photographs',
+            body: 'Inspect faces, textures, and gradients in the preview. A quality setting around 75%–85% with WebP or JPG often reduces file size while keeping natural visual detail.',
+          },
+          {
+            heading: 'For graphics and screenshots',
+            body: 'Inspect thin lines, icons, and text closely. Keeping PNG or using high-quality WebP helps preserve sharp edges and transparency when needed.',
+          },
+        ],
+      },
     ],
     faqs: [
       {
-        question: 'How much smaller will my image get?',
+        question: 'How can I compress an image online?',
         answer:
-          'Typical photographs shrink by 40% to 80% at 75%–85% quality with minimal visible difference.',
+          'Choose a PNG, JPG, or WebP file, set your preferred quality level, maximum width/height, and output format, click Compress Image, and download the result after checking the preview.',
       },
       {
-        question: 'Does compression strip my image off my device?',
+        question: 'Will image compression reduce quality?',
         answer:
-          'No. Compression runs inside your browser using browser-image-compression and the HTML5 Canvas API.',
+          'Lossy compression (used for JPG and WebP at lower quality percentages) can soften fine detail to make files smaller. Always check the compressed preview before replacing your original image.',
+      },
+      {
+        question: 'Can I choose the image quality and output size limits?',
+        answer:
+          'Yes. You can adjust Quality from 20% to 95%, optionally cap Max Width / Height (Original, 1920 px, 1280 px, or 800 px), and switch output format between Same as input, WebP, JPG, and PNG.',
+      },
+      {
+        question: 'Which image formats are supported?',
+        answer:
+          'The uploader accepts PNG, JPG / JPEG, and WebP images up to 25 MB.',
+      },
+      {
+        question: 'Should I keep the original image?',
+        answer:
+          'Yes. Download the compressed output as a separate file and keep your original until you confirm the visual quality and dimensions meet your needs.',
+      },
+      {
+        question: 'Are uploaded images stored on a server?',
+        answer:
+          'No. Bitify compresses images locally inside your browser tab using browser-image-compression and HTML5 Canvas APIs.',
       },
     ],
-    relatedTools: ['image-resizer', 'image-converter', 'image-to-pdf'],
+    relatedTools: ['image-resizer', 'image-converter', 'pdf-compressor'],
+    crossLinks: [
+      { label: 'PDF compressor', to: '/tools/pdf-compressor' },
+      { label: 'Convert image formats', to: '/tools/image-converter' },
+      { label: 'Read frequently asked questions', to: '/faq' },
+    ],
+    cta: {
+      heading: 'Optimize an Image for Your Next Task',
+      body: 'Choose your image above, adjust the quality and dimension settings, and review the compressed preview before saving.',
+    },
   },
   {
     slug: 'image-resizer',
@@ -453,9 +587,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Image Resizer — Change Image Dimensions Online | ToolSpace',
+      title: 'Image Resizer – Change Image Dimensions Online | Bitify',
       description:
-        'Resize PNG, JPG, and WebP images to exact pixel dimensions or presets with automatic aspect ratio locking.',
+        'Resize PNG, JPG, and WebP images to exact pixel dimensions or presets locally in your browser with automatic aspect ratio locking on Bitify.',
     },
     howToSteps: [
       'Upload an image to inspect its original pixel dimensions.',
@@ -479,8 +613,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: 'image-converter',
     name: 'Image Converter',
+    h1: 'Convert Images Online',
     category: 'image',
-    description: 'Convert images cleanly between PNG, JPG, and WebP formats in your browser.',
+    description:
+      "Change an image to a different supported file format with Bitify's online image converter. Select a PNG, JPG, WebP, or static GIF image, choose an output format, and review the converted result before downloading.",
     audience: 'Anyone needing a specific image format for websites, apps, or forms.',
     keywords: ['png to jpg', 'jpg to png', 'webp converter', 'change image format'],
     icon: 'RefreshCw',
@@ -490,28 +626,57 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Image Format Converter — PNG, JPG & WebP | ToolSpace',
+      title: 'Image Converter Online – Convert Image Formats | Bitify',
       description:
-        'Convert images between PNG, JPG, and WebP formats locally in your browser with quality control.',
+        'Convert images between the formats supported by Bitify. Choose an image, select an output format and download the converted file.',
     },
     howToSteps: [
-      'Select the source image file from your device.',
-      'Pick your desired output format: PNG, JPG, or WebP.',
-      'Adjust quality if converting to JPG or WebP, then click Convert Image.',
-      'Download the converted image.',
+      'Select a PNG, JPG, WebP, or GIF image (up to 25 MB) from your device.',
+      'Pick your target output format: WebP, PNG (Lossless), or JPG / JPEG.',
+      'Adjust quality (for JPG or WebP) and background fill color (when converting transparent images to JPG).',
+      'Click Convert Image, inspect the converted preview, and download your file.',
     ],
     limitations: [
       'Animated GIFs export as a single static frame.',
-      'Converting transparent PNGs to JPG fills transparent areas with a solid background color.',
+      'Converting transparent PNG or WebP images to JPG fills transparent areas with your chosen solid background color.',
+    ],
+    editorialSections: [
+      {
+        heading: 'Convert Between Supported Image Formats',
+        body: 'Different websites, documents, and forms expect specific image file extensions. Bitify converts between PNG, JPG, and WebP locally in your browser so you can match format requirements quickly.',
+      },
+      {
+        heading: 'Choose the Right Output Format',
+        body: 'Select WebP for compact web graphics with transparency, PNG for lossless graphics, icons, and screenshots, or JPG / JPEG for widely compatible photographs with adjustable lossy quality.',
+      },
+      {
+        heading: 'Check the Converted Image',
+        body: 'Converting formats can change file size and image sharpness or fill transparent backgrounds when exporting to JPG. Inspect the output preview before using or replacing your original file.',
+      },
     ],
     faqs: [
       {
+        question: 'Which formats are supported?',
+        answer:
+          'You can upload PNG, JPG / JPEG, WebP, and GIF images (static frame) up to 25 MB, and export to WebP, PNG (Lossless), or JPG / JPEG.',
+      },
+      {
+        question: 'Will converting an image change its quality?',
+        answer:
+          'It can, depending on the input format, output format, and quality setting. PNG exports losslessly, while JPG and WebP use adjustable quality (30%–100%). Inspect the preview, especially for fine details or transparency.',
+      },
+      {
         question: 'Which format keeps transparency?',
         answer:
-          'Both PNG and WebP preserve alpha transparency. JPG does not support transparency, so ToolSpace lets you pick a background fill color.',
+          'Both PNG and WebP preserve alpha transparency. JPG does not support transparency, so Bitify lets you pick a background fill color.',
       },
     ],
     relatedTools: ['image-compressor', 'image-resizer', 'image-to-pdf'],
+    crossLinks: [
+      { label: 'Image compressor', to: '/tools/image-compressor' },
+      { label: 'Image to PDF', to: '/tools/image-to-pdf' },
+      { label: 'Read frequently asked questions', to: '/faq' },
+    ],
   },
   {
     slug: 'image-cropper',
@@ -527,9 +692,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Image Cropper — Crop Photos Online by Aspect Ratio | ToolSpace',
+      title: 'Image Cropper – Crop Photos Online by Aspect Ratio | Bitify',
       description:
-        'Visually crop PNG, JPG, and WebP images using freeform or locked 1:1, 4:3, and 16:9 aspect ratios directly in your browser.',
+        'Visually crop PNG, JPG, and WebP images using freeform or locked 1:1, 4:3, and 16:9 aspect ratios directly in your browser with Bitify.',
     },
     howToSteps: [
       'Upload an image to load it onto the crop canvas.',
@@ -570,9 +735,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Word & Character Counter — Free Online Text Analyzer | ToolSpace',
+      title: 'Word & Character Counter – Online Text Analyzer | Bitify',
       description:
-        'Count words, characters with and without spaces, sentences, paragraphs, and reading time instantly in your browser.',
+        'Count words, characters with and without spaces, sentences, paragraphs, and reading time in your browser with Bitify.',
     },
     howToSteps: [
       'Type or paste your text into the editor area.',
@@ -613,9 +778,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'JSON Formatter & Validator — Pretty Print & Minify | ToolSpace',
+      title: 'JSON Formatter & Validator – Pretty Print & Minify | Bitify',
       description:
-        'Format, validate, sort keys, and minify JSON strings locally in your browser with line-level syntax error feedback.',
+        'Format, validate, sort keys, and minify JSON strings locally in your browser with Bitify and line-level syntax error feedback.',
     },
     howToSteps: [
       'Paste raw or minified JSON into the input editor.',
@@ -649,9 +814,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'QR Code Generator — Free PNG & SVG QR Maker | ToolSpace',
+      title: 'QR Code Generator – PNG & SVG QR Maker | Bitify',
       description:
-        'Create custom QR codes with adjustable size, colors, and error correction levels. Download as PNG or vector SVG in your browser.',
+        'Create custom QR codes with adjustable size, colors, and error correction levels. Download as PNG or vector SVG in your browser with Bitify.',
     },
     howToSteps: [
       'Enter the URL or text you want encoded in the QR code.',
@@ -667,7 +832,7 @@ export const TOOLS: ToolDefinition[] = [
       {
         question: 'Do generated QR codes expire?',
         answer:
-          'No. ToolSpace encodes your text or URL directly into a static QR code with no tracking redirect links.',
+          'No. Bitify encodes your text or URL directly into a static QR code with no tracking redirect links.',
       },
     ],
     relatedTools: ['json-formatter', 'image-converter', 'word-counter'],
@@ -692,9 +857,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Percentage & Discount Calculator — Instant Math Tool | ToolSpace',
+      title: 'Percentage & Discount Calculator – Online Math Tool | Bitify',
       description:
-        'Compute X% of Y, percentage share, percentage increase or decrease, and final discounted or taxed prices instantly.',
+        'Compute X% of Y, percentage share, percentage increase or decrease, and final discounted or taxed prices in your browser with Bitify.',
     },
     howToSteps: [
       'Select the calculation mode you need (Percent of Value, Share %, Change %, or Discount & Tax).',

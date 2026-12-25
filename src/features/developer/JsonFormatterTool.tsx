@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { formatBytes, triggerBlobDownload } from '../../utils/fileValidation.ts';
 import { formatJson, minifyJson, type JsonIndent } from './jsonFormatterUtils.ts';
 
-const SAMPLE_JSON = '{"tool":"ToolSpace","features":["PDF","Images","JSON"],"privacy":{"localOnly":true}}';
+const SAMPLE_JSON = '{"tool":"Bitify","features":["PDF","Images","JSON"],"privacy":{"localOnly":true}}';
 
 export default function JsonFormatterTool() {
   const { recordToolActivity } = useAuth();

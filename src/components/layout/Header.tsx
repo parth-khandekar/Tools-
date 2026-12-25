@@ -5,11 +5,11 @@ import { useAuth } from '../../context/AuthContext.tsx';
 import { BrandLogo } from '../ui/BrandLogo.tsx';
 
 const NAV_LINKS = [
-  { label: 'All Tools', to: '/tools' },
   { label: 'PDF Tools', to: '/pdf-tools' },
   { label: 'Image Tools', to: '/image-tools' },
-  { label: 'Text Tools', to: '/text-tools' },
-  { label: 'Calculators', to: '/calculators' },
+  { label: 'All Tools', to: '/tools' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Header() {
@@ -22,7 +22,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
-          aria-label="Tool space by bitify home"
+          aria-label="Bitify home"
           className="whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-offset-4"
         >
           <BrandLogo />

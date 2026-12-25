@@ -122,7 +122,7 @@ export function AuthModal() {
               id="auth-modal-title"
               className="font-display text-xl font-bold text-slate-900 dark:text-white"
             >
-              {mode === 'signin' ? 'Sign in to Tool space' : 'Create your account'}
+              {mode === 'signin' ? 'Sign in to Bitify' : 'Create your Bitify account'}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               {mode === 'signin'
