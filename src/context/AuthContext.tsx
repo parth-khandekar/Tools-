@@ -19,6 +19,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!auth) {
+      setLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setLoading(false);
@@ -49,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     toolName: string,
     status: 'completed' | 'failed',
   ) => {
-    if (!auth.currentUser) return;
+    if (!auth?.currentUser) return;
     void authFetch('/api/history', {
       method: 'POST',
       body: JSON.stringify({ toolSlug, toolName, status }),

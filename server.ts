@@ -21,18 +21,51 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Simple in-memory sliding window rate limiter for public feedback submissions
-const feedbackHits = new Map<string, number[]>();
-function isRateLimited(ip: string, limit = 10, windowMs = 60_000): boolean {
-  const now = Date.now();
-  const recent = (feedbackHits.get(ip) ?? []).filter((ts) => now - ts < windowMs);
-  if (recent.length >= limit) {
-    feedbackHits.set(ip, recent);
-    return true;
+// Bounded in-memory sliding window rate limiter
+function createRateLimiter(limit: number, windowMs: number, maxTrackedIps = 5000) {
+  const hits = new Map<string, number[]>();
+
+  return (ip: string): boolean => {
+    const now = Date.now();
+    const recent = (hits.get(ip) ?? []).filter((ts) => now - ts < windowMs);
+
+    if (recent.length >= limit) {
+      hits.set(ip, recent);
+      return true;
+    }
+
+    if (!hits.has(ip) && hits.size >= maxTrackedIps) {
+      const oldestKey = hits.keys().next().value;
+      if (oldestKey !== undefined) {
+        hits.delete(oldestKey);
+      }
+    }
+
+    recent.push(now);
+    hits.set(ip, recent);
+    return false;
+  };
+}
+
+const isFeedbackRateLimited = createRateLimiter(10, 60_000);
+const isPageRateLimited = createRateLimiter(120, 60_000);
+
+function getSafeBaseUrl(req: express.Request): string {
+  const configured = process.env.APP_URL;
+  if (configured && configured !== 'MY_APP_URL') {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return configured.replace(/\/$/, '');
+      }
+    } catch {
+      // Fall through to validated host header
+    }
   }
-  recent.push(now);
-  feedbackHits.set(ip, recent);
-  return false;
+  const rawHost = req.get('host') ?? 'localhost:3000';
+  const safeHost = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost) ? rawHost : 'localhost:3000';
+  const protocol = req.protocol === 'https' ? 'https' : 'http';
+  return `${protocol}://${safeHost}`;
 }
 
 const profileSchema = z.object({
@@ -58,13 +91,15 @@ const feedbackSchema = z.object({
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
   // Baseline security headers
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader('X-XSS-Protection', '1; mode=block');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     next();
   });
 
@@ -72,10 +107,7 @@ async function startServer() {
 
   // SEO: robots.txt
   app.get('/robots.txt', (req, res) => {
-    const baseUrl =
-      process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
-        ? process.env.APP_URL.replace(/\/$/, '')
-        : `${req.protocol}://${req.get('host')}`;
+    const baseUrl = getSafeBaseUrl(req);
     res.type('text/plain').send(
       [
         'User-agent: *',
@@ -89,10 +121,7 @@ async function startServer() {
 
   // SEO: sitemap.xml
   app.get('/sitemap.xml', (req, res) => {
-    const baseUrl =
-      process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
-        ? process.env.APP_URL.replace(/\/$/, '')
-        : `${req.protocol}://${req.get('host')}`;
+    const baseUrl = getSafeBaseUrl(req);
 
     const staticPaths = [
       '/',
@@ -235,7 +264,7 @@ async function startServer() {
   // Feedback / Contact endpoint (works for guests and authenticated users)
   app.post('/api/feedback', optionalAuth, async (req: AuthRequest, res) => {
     const clientIp = req.ip || 'unknown';
-    if (isRateLimited(clientIp)) {
+    if (isFeedbackRateLimited(clientIp)) {
       res.status(429).json({ error: 'Too many submissions. Please wait a minute and try again.' });
       return;
     }
@@ -254,8 +283,8 @@ async function startServer() {
       });
       res.status(201).json({ feedback: created });
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to submit feedback';
-      res.status(500).json({ error: message });
+      console.error('Feedback submission failed:', error);
+      res.status(500).json({ error: 'Failed to submit feedback' });
     }
   });
 
@@ -268,7 +297,11 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('/{*path}', (_req, res) => {
+    app.get('/{*path}', (req, res) => {
+      if (isPageRateLimited(req.ip || 'unknown')) {
+        res.status(429).send('Too many requests');
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
