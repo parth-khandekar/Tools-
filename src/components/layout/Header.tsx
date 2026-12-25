@@ -14,7 +14,7 @@ const NAV_LINKS = [
 
 export function Header() {
   const { pathname } = useRouter();
-  const { user, loading, signIn } = useAuth();
+  const { user, loading, openAuthModal } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
-          aria-label="Tool space by betify home"
+          aria-label="Tool space by bitify home"
           className="whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-offset-4"
         >
           <BrandLogo />
@@ -50,7 +50,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
           {loading ? (
             <span className="px-4 py-2 text-sm text-slate-400 whitespace-nowrap shrink-0">
               Account
@@ -63,13 +63,22 @@ export function Header() {
               Dashboard
             </Link>
           ) : (
-            <button
-              type="button"
-              onClick={() => void signIn()}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              Sign In
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => openAuthModal('signin')}
+                className="px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => openAuthModal('signup')}
+                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                Sign Up
+              </button>
+            </>
           )}
         </div>
 
@@ -124,16 +133,28 @@ export function Header() {
                 Dashboard
               </Link>
             ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  void signIn();
-                }}
-                className="w-full px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg"
-              >
-                Sign In with Google
-              </button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openAuthModal('signin');
+                  }}
+                  className="w-full px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openAuthModal('signup');
+                  }}
+                  className="w-full px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg"
+                >
+                  Sign Up
+                </button>
+              </div>
             )}
           </div>
         </div>

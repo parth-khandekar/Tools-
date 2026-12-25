@@ -1,4 +1,4 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { db } from './index.ts';
 import { feedback, toolHistory, userPreferences, users } from './schema.ts';
 
@@ -58,6 +58,59 @@ export async function getOrCreateUser(params: {
   } catch (error) {
     console.error('Database user upsert failed:', error);
     throw new Error('Failed to load user account. Please try again later.', { cause: error });
+  }
+}
+
+export async function findUserByEmail(email: string) {
+  const normalized = email.trim().toLowerCase();
+  const rows = await db
+    .select()
+    .from(users)
+    .where(sql`lower(${users.email}) = ${normalized}`)
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+export async function findUserByUid(uid: string) {
+  const rows = await db
+    .select()
+    .from(users)
+    .where(eq(users.uid, uid))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+export async function createPasswordUser(params: {
+  uid: string;
+  email: string;
+  fullName: string;
+  passwordHash: string;
+}) {
+  try {
+    const inserted = await db
+      .insert(users)
+      .values({
+        uid: params.uid,
+        email: params.email.trim().toLowerCase(),
+        fullName: params.fullName.trim(),
+        passwordHash: params.passwordHash,
+      })
+      .returning();
+
+    const userRow = inserted[0];
+    await db
+      .insert(userPreferences)
+      .values({
+        userId: userRow.id,
+        theme: 'light',
+        language: 'en',
+      })
+      .onConflictDoNothing();
+
+    return userRow;
+  } catch (error) {
+    console.error('Database password user insert failed:', error);
+    throw new Error('Failed to create account. Please try again later.', { cause: error });
   }
 }
 

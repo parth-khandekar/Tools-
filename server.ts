@@ -1,15 +1,19 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 import { createServer as createViteServer } from 'vite';
 import { optionalAuth, requireAuth, type AuthRequest } from './src/middleware/auth.ts';
+import { hashPassword, signSessionToken, verifyPassword } from './src/lib/passwordAuth.ts';
 import {
   addToolHistoryEntry,
   clearUserHistory,
+  createPasswordUser,
   deleteToolHistoryItem,
   deleteUserAccountData,
+  findUserByEmail,
   getDashboardData,
   submitToolFeedback,
   updateUserPreferences,
@@ -48,6 +52,7 @@ function createRateLimiter(limit: number, windowMs: number, maxTrackedIps = 5000
 }
 
 const isFeedbackRateLimited = createRateLimiter(10, 60_000);
+const isAuthRateLimited = createRateLimiter(20, 60_000);
 const isPageRateLimited = createRateLimiter(120, 60_000);
 
 function getSafeBaseUrl(req: express.Request): string {
@@ -87,6 +92,20 @@ const feedbackSchema = z.object({
   toolSlug: z.string().trim().min(1).max(80),
   rating: z.number().int().min(1).max(5),
   message: z.string().trim().min(3, 'Please share a brief note').max(1000),
+});
+
+const signupSchema = z.object({
+  fullName: z.string().trim().min(1, 'Full name is required').max(80, 'Name is too long'),
+  email: z.string().trim().toLowerCase().email('Please enter a valid email address').max(254),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(128, 'Password is too long'),
+});
+
+const loginSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Please enter a valid email address').max(254),
+  password: z.string().min(1, 'Password is required').max(128),
 });
 
 async function startServer() {
@@ -152,6 +171,117 @@ async function startServer() {
   // Health endpoint
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  // Email & Password Account Auth
+  app.post('/api/auth/signup', async (req, res) => {
+    const clientIp = req.ip || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ error: 'Too many attempts. Please wait a minute and try again.' });
+      return;
+    }
+
+    const parsed = signupSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid sign-up details' });
+      return;
+    }
+
+    try {
+      const existing = await findUserByEmail(parsed.data.email);
+      if (existing) {
+        res.status(409).json({
+          error: 'An account with this email already exists. Please sign in instead.',
+        });
+        return;
+      }
+
+      const passwordHash = await hashPassword(parsed.data.password);
+      const uid = `local_${crypto.randomUUID()}`;
+      const created = await createPasswordUser({
+        uid,
+        email: parsed.data.email,
+        fullName: parsed.data.fullName,
+        passwordHash,
+      });
+
+      const token = signSessionToken({
+        uid: created.uid,
+        email: created.email,
+        name: created.fullName,
+      });
+
+      res.status(201).json({
+        token,
+        user: {
+          uid: created.uid,
+          email: created.email,
+          displayName: created.fullName,
+          photoURL: created.avatarUrl,
+        },
+      });
+    } catch (error) {
+      console.error('Sign-up failed:', error);
+      res.status(500).json({ error: 'Unable to create account right now. Please try again.' });
+    }
+  });
+
+  app.post('/api/auth/login', async (req, res) => {
+    const clientIp = req.ip || 'unknown';
+    if (isAuthRateLimited(clientIp)) {
+      res.status(429).json({ error: 'Too many sign-in attempts. Please wait a minute and try again.' });
+      return;
+    }
+
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid sign-in details' });
+      return;
+    }
+
+    try {
+      const userRow = await findUserByEmail(parsed.data.email);
+      if (!userRow || !userRow.passwordHash) {
+        res.status(401).json({ error: 'Invalid email or password.' });
+        return;
+      }
+
+      const valid = await verifyPassword(parsed.data.password, userRow.passwordHash);
+      if (!valid) {
+        res.status(401).json({ error: 'Invalid email or password.' });
+        return;
+      }
+
+      const token = signSessionToken({
+        uid: userRow.uid,
+        email: userRow.email,
+        name: userRow.fullName,
+      });
+
+      res.json({
+        token,
+        user: {
+          uid: userRow.uid,
+          email: userRow.email,
+          displayName: userRow.fullName,
+          photoURL: userRow.avatarUrl,
+        },
+      });
+    } catch (error) {
+      console.error('Sign-in failed:', error);
+      res.status(500).json({ error: 'Unable to sign in right now. Please try again.' });
+    }
+  });
+
+  app.get('/api/auth/me', requireAuth, (req: AuthRequest, res) => {
+    res.json({
+      user: {
+        uid: req.user!.uid,
+        email: req.user!.email ?? null,
+        displayName: req.user!.name ?? null,
+        photoURL: req.user!.picture ?? null,
+      },
+    });
   });
 
   // Protected Dashboard & Account API

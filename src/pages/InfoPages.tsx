@@ -18,7 +18,7 @@ export function AboutPage() {
         About ToolSpace
       </h1>
       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        ToolSpace is a collection of practical, everyday utilities designed to run directly in your web browser without installing software or creating mandatory accounts.
+        Tool space is a collection of practical, everyday utilities designed to run directly in your web browser without installing software or creating mandatory accounts.
       </p>
       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
         Every tool is tested and published only when its core processing works reliably on both mobile and desktop browsers. File operations run locally in browser memory, so your documents and images stay on your device.

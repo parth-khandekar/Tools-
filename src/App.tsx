@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext.tsx';
 import { Link, RouterProvider, useRouter } from './context/RouterContext.tsx';
 import { Header } from './components/layout/Header.tsx';
 import { Footer } from './components/layout/Footer.tsx';
+import { AuthModal } from './components/auth/AuthModal.tsx';
 import { CATEGORY_SLUGS } from './config/toolSlugs.ts';
 import { HomePage } from './pages/HomePage.tsx';
 import { CatalogPage } from './pages/CatalogPage.tsx';
@@ -46,7 +47,7 @@ function MainRouteView() {
         Page not found
       </h1>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        The page you requested does not exist on ToolSpace.
+        The page you requested does not exist on Tool space.
       </p>
       <Link
         to="/"
@@ -69,6 +70,7 @@ export default function App() {
               <MainRouteView />
             </main>
             <Footer />
+            <AuthModal />
           </div>
         </RouterProvider>
       </AuthProvider>

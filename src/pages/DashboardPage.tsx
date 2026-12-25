@@ -29,7 +29,15 @@ interface DashboardPayload {
 }
 
 export function DashboardPage() {
-  const { user, loading: authLoading, authError, signIn, signOutUser } = useAuth();
+  const {
+    user,
+    loading: authLoading,
+    authError,
+    canUseGoogleAuth,
+    openAuthModal,
+    signInWithGoogleProvider,
+    signOutUser,
+  } = useAuth();
   const { setTheme } = useTheme();
 
   const [data, setData] = useState<DashboardPayload | null>(null);
@@ -186,18 +194,34 @@ export function DashboardPage() {
             Sign in to your dashboard
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Accounts are optional. Sign in with Google to sync your theme preferences and view tool usage metadata—your files always remain in your browser.
+            Accounts are optional. Sign in or create an account to sync your theme preferences and view tool usage metadata—your files always remain in your browser.
           </p>
           {authError && (
             <p className="text-xs text-red-600 dark:text-red-400">{authError}</p>
           )}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            {canUseGoogleAuth && (
+              <button
+                type="button"
+                onClick={() => void signInWithGoogleProvider()}
+                className="w-full sm:w-auto px-5 py-2.5 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                Continue with Google
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => void signIn()}
+              onClick={() => openAuthModal('signin')}
               className="w-full sm:w-auto px-5 py-2.5 text-sm font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
             >
-              Sign In with Google
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => openAuthModal('signup')}
+              className="w-full sm:w-auto px-5 py-2.5 text-sm font-medium rounded-lg border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100/70 dark:hover:bg-blue-950/70 transition-colors"
+            >
+              Sign Up
             </button>
             <Link
               to="/tools"

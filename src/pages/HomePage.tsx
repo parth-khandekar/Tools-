@@ -14,7 +14,7 @@ import { ToolIcon } from '../components/ui/ToolIcon.tsx';
 
 const HOME_FAQS = [
   {
-    question: 'Do I need an account to use ToolSpace?',
+    question: 'Do I need an account to use Tool space?',
     answer:
       'No. Every public PDF, image, text, developer, and calculator tool works immediately for guests without registration. Signing in is completely optional if you want to save preferences and view tool activity history.',
   },
@@ -26,10 +26,10 @@ const HOME_FAQS = [
   {
     question: 'What data does an optional account store?',
     answer:
-      'If you sign in, ToolSpace stores only your account profile, theme and language preferences, and basic activity metadata (tool name, status, and timestamp)—never your uploaded or generated files.',
+      'If you sign in, Tool space stores only your account profile, theme and language preferences, and basic activity metadata (tool name, status, and timestamp)—never your uploaded or generated files.',
   },
   {
-    question: 'Can I use ToolSpace on a phone or tablet?',
+    question: 'Can I use Tool space on a phone or tablet?',
     answer:
       'Yes. Every page and tool interface is designed mobile-first with touch-friendly controls, clear file lists, and responsive layouts.',
   },
@@ -53,20 +53,20 @@ export function HomePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'ToolSpace',
+        name: 'Tool space by bitify',
         url: origin,
       },
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'ToolSpace',
+        name: 'Tool space by bitify',
         url: origin,
       },
     ];
   }, []);
 
   usePageMetadata({
-    title: 'ToolSpace — Everyday Tasks, Made Easier',
+    title: 'Free Online Tools for PDF, Images & AI | ToolSpace',
     description:
       'Free online tools to convert, compress, organize, and simplify your files and everyday work right in your browser.',
     canonicalPath: '/',
@@ -325,7 +325,7 @@ export function HomePage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            How ToolSpace Works
+            How Tool space Works
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>

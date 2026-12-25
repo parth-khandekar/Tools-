@@ -14,24 +14,24 @@ export function BrandLogo({ size = 'md' }: BrandLogoProps) {
         src={iconSrc}
         alt=""
         aria-hidden="true"
-        width={isSmall ? 32 : 36}
-        height={isSmall ? 32 : 36}
+        width={isSmall ? 34 : 38}
+        height={isSmall ? 34 : 38}
         className={`${isSmall ? 'w-8 h-8' : 'w-9 h-9'} object-contain shrink-0`}
       />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display font-bold tracking-tight text-slate-900 dark:text-white ${
+          className={`font-display font-bold tracking-tight text-[#060d3d] dark:text-white ${
             isSmall ? 'text-base' : 'text-[17px]'
           }`}
         >
           Tool space
         </span>
         <span
-          className={`font-medium tracking-tight text-slate-500 dark:text-slate-400 mt-0.5 ${
+          className={`font-medium tracking-tight text-[#64749c] dark:text-slate-400 mt-0.5 ${
             isSmall ? 'text-[10px]' : 'text-[11px]'
           }`}
         >
-          by betify
+          by bitify
         </span>
       </span>
     </span>

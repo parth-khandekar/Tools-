@@ -1,9 +1,45 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { DecodedIdToken } from 'firebase-admin/auth';
 import { adminAuth } from '../lib/firebase-admin.ts';
+import { verifySessionToken } from '../lib/passwordAuth.ts';
+import { findUserByUid } from '../db/queries.ts';
+
+export interface AuthenticatedUser {
+  uid: string;
+  email?: string;
+  name?: string;
+  picture?: string;
+}
 
 export interface AuthRequest extends Request {
-  user?: DecodedIdToken;
+  user?: AuthenticatedUser;
+}
+
+async function resolveBearerUser(token: string): Promise<AuthenticatedUser | null> {
+  const session = verifySessionToken(token);
+  if (session) {
+    const dbUser = await findUserByUid(session.uid);
+    if (!dbUser) {
+      return null;
+    }
+    return {
+      uid: dbUser.uid,
+      email: dbUser.email,
+      name: dbUser.fullName || session.name,
+      picture: dbUser.avatarUrl ?? undefined,
+    };
+  }
+
+  try {
+    const decoded = await adminAuth.verifyIdToken(token);
+    return {
+      uid: decoded.uid,
+      email: decoded.email,
+      name: typeof decoded.name === 'string' ? decoded.name : undefined,
+      picture: typeof decoded.picture === 'string' ? decoded.picture : undefined,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export const requireAuth = async (
@@ -23,15 +59,14 @@ export const requireAuth = async (
     return;
   }
 
-  try {
-    req.user = await adminAuth.verifyIdToken(token);
-    next();
-    return;
-  } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    res.status(401).json({ error: 'Unauthorized: Invalid token' });
+  const user = await resolveBearerUser(token);
+  if (!user) {
+    res.status(401).json({ error: 'Unauthorized: Invalid or expired session' });
     return;
   }
+
+  req.user = user;
+  next();
 };
 
 export const optionalAuth = async (
@@ -43,10 +78,9 @@ export const optionalAuth = async (
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.slice('Bearer '.length).trim();
     if (token) {
-      try {
-        req.user = await adminAuth.verifyIdToken(token);
-      } catch {
-        // Ignore invalid optional token for guest-accessible endpoints like feedback
+      const user = await resolveBearerUser(token);
+      if (user) {
+        req.user = user;
       }
     }
   }

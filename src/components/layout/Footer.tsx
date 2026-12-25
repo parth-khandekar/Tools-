@@ -21,7 +21,7 @@ export function Footer() {
           <div className="space-y-3">
             <Link
               to="/"
-              aria-label="Tool space by betify home"
+              aria-label="Tool space by bitify home"
               className="inline-block rounded-lg focus-visible:outline-offset-4"
             >
               <BrandLogo />
@@ -106,7 +106,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <Link to="/about" className="hover:text-slate-900 dark:hover:text-white">
-                  About ToolSpace
+                  About Tool space
                 </Link>
               </li>
               <li>
@@ -134,7 +134,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} ToolSpace. Local browser utilities.</p>
+          <p>© {new Date().getFullYear()} Tool space by bitify. Local browser utilities.</p>
           <p>Files stay in your browser for local tools; optional accounts store preferences and usage metadata only.</p>
         </div>
       </div>

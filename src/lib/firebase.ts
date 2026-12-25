@@ -7,17 +7,35 @@ import {
   type Auth,
 } from 'firebase/auth';
 
+type AppletFirebaseConfig = FirebaseOptions & {
+  projectId?: string;
+  apiKey?: string;
+  appId?: string;
+};
+
+const bundledConfigs = import.meta.glob<{ default?: AppletFirebaseConfig } & AppletFirebaseConfig>(
+  '/firebase-applet-config.json',
+  { eager: true },
+);
+const bundledModule = bundledConfigs['/firebase-applet-config.json'];
+const bundledConfig: AppletFirebaseConfig | undefined =
+  bundledModule?.default ?? bundledModule;
+
 const firebaseConfig: FirebaseOptions = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || bundledConfig?.apiKey,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || bundledConfig?.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || bundledConfig?.projectId,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || bundledConfig?.storageBucket,
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || bundledConfig?.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || bundledConfig?.appId,
 };
 
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
+  firebaseConfig.apiKey &&
+    firebaseConfig.projectId &&
+    firebaseConfig.projectId !== 'remixed-project-id' &&
+    firebaseConfig.appId,
 );
 
 const app = isFirebaseConfigured
@@ -28,15 +46,28 @@ const app = isFirebaseConfigured
 
 export const auth: Auth | null = app ? getAuth(app) : null;
 export const googleAuthProvider = new GoogleAuthProvider();
+googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
+
+// Held exclusively in JS/React memory (never persisted to localStorage or sessionStorage)
+let inMemorySessionToken: string | null = null;
+
+export function setSessionToken(token: string | null) {
+  inMemorySessionToken = token;
+}
+
+export function getSessionToken(): string | null {
+  return inMemorySessionToken;
+}
 
 export const signInWithGoogle = () => {
   if (!auth) {
-    throw new Error('Authentication is not configured for this deployment.');
+    throw new Error('Google sign-in is not configured for this deployment.');
   }
   return signInWithPopup(auth, googleAuthProvider);
 };
 
 export const logOut = () => {
+  inMemorySessionToken = null;
   if (!auth) {
     return Promise.resolve();
   }
@@ -44,15 +75,19 @@ export const logOut = () => {
 };
 
 export async function authFetch(input: string, init: RequestInit = {}): Promise<Response> {
-  if (!auth) {
-    throw new Error('Authentication is not configured for this deployment.');
+  let token: string | null = inMemorySessionToken;
+
+  if (auth) {
+    await auth.authStateReady();
+    if (auth.currentUser) {
+      token = await auth.currentUser.getIdToken();
+    }
   }
-  await auth.authStateReady();
-  const user = auth.currentUser;
-  if (!user) {
+
+  if (!token) {
     throw new Error('Authentication required. Please sign in.');
   }
-  const token = await user.getIdToken();
+
   const headers = new Headers(init.headers);
   headers.set('Authorization', `Bearer ${token}`);
   if (typeof init.body === 'string' && !headers.has('Content-Type')) {
