@@ -241,13 +241,13 @@ export default function ImageToPdfTool() {
         resultInfo={
           outputBlob
             ? {
-                filename: 'toolspace-images.pdf',
+                filename: 'filerize-images.pdf',
                 sizeBytes: outputBlob.size,
                 detail: `${files.length} page${files.length === 1 ? '' : 's'}`,
               }
             : null
         }
-        onDownload={() => outputBlob && triggerBlobDownload(outputBlob, 'toolspace-images.pdf')}
+        onDownload={() => outputBlob && triggerBlobDownload(outputBlob, 'filerize-images.pdf')}
         onReset={handleReset}
         downloadLabel="Download PDF"
       />

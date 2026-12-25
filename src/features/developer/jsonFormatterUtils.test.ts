@@ -15,10 +15,10 @@ test('formatJson pretty-prints and optionally sorts keys', () => {
 });
 
 test('minifyJson compacts whitespace', () => {
-  const res = minifyJson('{\n  "name": "Bitify",\n  "count": 12\n}');
+  const res = minifyJson('{\n  "name": "FileRize",\n  "count": 12\n}');
   assert.equal(res.ok, true);
   if (res.ok) {
-    assert.equal(res.output, '{"name":"Bitify","count":12}');
+    assert.equal(res.output, '{"name":"FileRize","count":12}');
   }
 });
 

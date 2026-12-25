@@ -47,8 +47,8 @@ function MainRouteView() {
 
 function NotFoundPage() {
   usePageMetadata({
-    title: 'Page Not Found | Bitify',
-    description: 'The requested page could not be found on Bitify.',
+    title: 'Page Not Found | FileRize',
+    description: 'The requested page could not be found on FileRize.',
     canonicalPath: '/',
     noindex: true,
   });
@@ -59,7 +59,7 @@ function NotFoundPage() {
         Page not found
       </h1>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        The page you requested does not exist on Bitify.
+        The page you requested does not exist on FileRize.
       </p>
       <Link
         to="/"

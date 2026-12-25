@@ -27,10 +27,10 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
 
   const pageTitle = category
     ? category.seo.title
-    : 'All Online Tools – PDF, Image, Text & Calculators | Bitify';
+    : 'All Online Tools – PDF, Image, Text & Calculators | FileRize';
   const pageDescription = category
     ? category.seo.description
-    : 'Browse every working browser-based utility on Bitify for PDF documents, images, text analysis, JSON formatting, QR codes, and calculations.';
+    : 'Browse every working browser-based utility on FileRize for PDF documents, images, text analysis, JSON formatting, QR codes, and calculations.';
 
   const structuredData = useMemo(() => {
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
@@ -93,7 +93,7 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
         <p className="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
           {category
             ? category.longDescription
-            : `All ${TOOLS.length} browser-based utilities on Bitify, ready to run directly in your browser.`}
+            : `All ${TOOLS.length} browser-based utilities on FileRize, ready to run directly in your browser.`}
         </p>
       </div>
 
@@ -189,6 +189,76 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
             Reset Filters
           </button>
         </div>
+      )}
+
+      {category && (category.choosingGuide || category.compatibilityNotes) && (
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          {category.choosingGuide && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-2">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+                How to Choose a {category.shortName} Tool
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {category.choosingGuide}
+              </p>
+            </div>
+          )}
+          {category.compatibilityNotes && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-2">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+                Supported Formats &amp; Limits
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {category.compatibilityNotes}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {category?.faqs && category.faqs.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+            {category.name} Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {category.faqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+              >
+                <h3 className="font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                  {faq.question}
+                </h3>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {category && (
+        <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="text-sm text-slate-600 dark:text-slate-300">
+            Explore more utilities across FileRize:
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
+            <Link to="/tools" className="text-blue-600 dark:text-blue-400 hover:underline">
+              All {TOOLS.length} Tools
+            </Link>
+            {CATEGORIES.filter((c) => c.id !== category.id).map((other) => (
+              <Link
+                key={other.id}
+                to={`/${other.slug}`}
+                className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+              >
+                {other.name}
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

@@ -5,10 +5,8 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" },
-    { "source": "/robots.txt", "destination": "/api/index?__path=/robots.txt" },
-    { "source": "/sitemap.xml", "destination": "/api/index?__path=/sitemap.xml" },
     {
-      "source": "/((?!api/|assets/|favicon\\.ico$|favicon\\.png$|logo-mark\\.png$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!api/|assets/|favicon\\.ico$|favicon\\.png$|favicon-[0-9]+\\.png$|apple-touch-icon\\.png$|logo-mark\\.png$|filerize-.*\\.png$|site\\.webmanifest$|robots\\.txt$|sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ]

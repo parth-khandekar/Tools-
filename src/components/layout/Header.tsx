@@ -22,7 +22,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <Link
           to="/"
-          aria-label="Bitify home"
+          aria-label="FileRize"
           className="whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-offset-4"
         >
           <BrandLogo />

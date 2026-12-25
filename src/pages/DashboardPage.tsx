@@ -51,8 +51,8 @@ export function DashboardPage() {
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
 
   usePageMetadata({
-    title: 'Account Dashboard | Bitify',
-    description: 'Manage your Bitify profile, theme preferences, and tool usage history.',
+    title: 'Account Dashboard | FileRize',
+    description: 'Manage your FileRize profile, theme preferences, and tool usage history.',
     canonicalPath: '/dashboard',
     noindex: true,
   });
@@ -375,7 +375,7 @@ export function DashboardPage() {
                 Delete Account Data
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Removes your stored profile, preferences, and tool history from Bitify and signs you out.
+                Removes your stored profile, preferences, and tool history from FileRize and signs you out.
               </p>
               {!confirmDeleteAccount ? (
                 <button

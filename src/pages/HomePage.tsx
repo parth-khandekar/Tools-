@@ -26,29 +26,29 @@ import { ToolIcon } from '../components/ui/ToolIcon.tsx';
 
 const HOME_FAQS = [
   {
-    question: 'What is Bitify?',
+    question: 'What is FileRize?',
     answer:
-      'Bitify is an online tools platform that brings practical utilities for PDF files, images, text analysis, developer formatting, and calculations together in one place.',
+      'FileRize is an online tools platform that brings practical utilities for PDF files, images, text analysis, developer formatting, and calculations together in one place.',
   },
   {
-    question: 'What can I do with Bitify?',
+    question: 'What can I do with FileRize?',
     answer:
-      'You can use the tools currently available on Bitify to compress PDF files, compress and convert images, merge, split, rotate, or export PDFs, resize and crop photos, format JSON, generate QR codes, count words, and calculate percentages. Supported formats, options, and file-size limits depend on the individual tool.',
+      'You can use the tools currently available on FileRize to compress PDF files, compress and convert images, merge, split, rotate, or export PDFs, resize and crop photos, format JSON, generate QR codes, count words, and calculate percentages. Supported formats, options, and file-size limits depend on the individual tool.',
   },
   {
     question: 'Do I need to install an application?',
     answer:
-      'No separate desktop application is required. Bitify tools run inside modern web browsers, though performance and memory limits can depend on your browser, device, and file size. Check each tool page for its format and size guidelines.',
+      'No separate desktop application is required. FileRize tools run inside modern web browsers, though performance and memory limits can depend on your browser, device, and file size. Check each tool page for its format and size guidelines.',
   },
   {
-    question: 'Are Bitify tools free?',
+    question: 'Are FileRize tools free?',
     answer:
-      'All public tools currently available on Bitify can be used directly in your browser without payment or mandatory registration. Check each individual tool page for supported formats, batch caps, and file-size limits.',
+      'All public tools currently available on FileRize can be used directly in your browser without payment or mandatory registration. Check each individual tool page for supported formats, batch caps, and file-size limits.',
   },
   {
     question: 'Are my files uploaded to a server?',
     answer:
-      'No. All 14 current tools process files and text locally inside your browser tab using standard Web APIs, pdf-lib, PDF.js, browser-image-compression, and HTML5 Canvas. If you choose to sign in to an optional account, Bitify stores only your profile, preferences, and tool activity metadata—never your file contents. Review our Privacy Policy for full details.',
+      'No. All 14 current tools process files and text locally inside your browser tab using standard Web APIs, pdf-lib, PDF.js, browser-image-compression, and HTML5 Canvas. If you choose to sign in to an optional account, FileRize stores only your profile, preferences, and tool activity metadata—never your file contents. Review our Privacy Policy for full details.',
   },
   {
     question: 'How do I get help?',
@@ -89,27 +89,27 @@ export function HomePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Bitify',
+        name: 'FileRize',
         url: `${origin}/`,
-        logo: `${origin}/logo-mark.png`,
+        logo: `${origin}/filerize-logo-horizontal.png`,
       },
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Bitify',
+        name: 'FileRize',
         url: `${origin}/`,
       },
     ];
   }, []);
 
   usePageMetadata({
-    title: 'Free Online PDF & Image Tools | Bitify',
+    title: 'FileRize – Online File Tools for PDF, Images & Text',
     description:
-      'Discover useful online tools with Bitify. Compress PDF files, optimize images, convert files and simplify everyday digital tasks with easy-to-use online utilities.',
+      'Use FileRize to compress PDFs, optimize and convert images, format JSON, generate QR codes, and handle everyday digital file tasks directly in your browser.',
     canonicalPath: '/',
-    ogTitle: 'Bitify – Simple Online Tools for Everyday Digital Tasks',
+    ogTitle: 'FileRize – Smart Tools. Simple Files.',
     ogDescription:
-      'Explore practical tools for PDF files, images and more. Complete everyday digital tasks with Bitify.',
+      "Explore FileRize's browser-based online tools for PDF documents, images, text, and calculations.",
     structuredData,
   });
 
@@ -136,16 +136,16 @@ export function HomePage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3">
-              ONLINE TOOLS, MADE SIMPLE
+              SMART TOOLS. SIMPLE FILES.
             </p>
             <h1
               className="font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
-              Simple Online Tools for PDF, Images and Everyday Tasks
+              Simple Online Tools for Everyday File Tasks
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Bitify brings useful digital tools together in one place. Compress PDF files, reduce image sizes and convert files with straightforward tools designed to make everyday tasks easier. Choose a tool, follow a few simple steps and get a result you can use.
+              FileRize brings practical file tools together in one place. Compress PDFs, resize or convert images, format JSON, and complete everyday file tasks locally in your browser—then review the output before downloading.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
@@ -169,7 +169,7 @@ export function HomePage() {
 
           <div className="mt-8 max-w-2xl relative">
             <label htmlFor="home-tool-search" className="sr-only">
-              Search for a Bitify tool
+              Search for a FileRize tool
             </label>
             <div className="relative">
               <Search
@@ -328,7 +328,7 @@ export function HomePage() {
               Useful Tools for PDF Files
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              PDF files are convenient for sharing documents, but large files can be difficult to upload, send or store. Bitify&apos;s PDF tools are designed to help with common document tasks, starting with PDF compression. Select the tool that matches your task and follow the instructions shown on its page.
+              PDF files are convenient for sharing documents, but large files can be difficult to upload, send or store. FileRize&apos;s PDF tools are designed to help with common document tasks, starting with PDF compression. Select the tool that matches your task and follow the instructions shown on its page.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
@@ -368,7 +368,7 @@ export function HomePage() {
               Practical Tools for Your Images
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Image files can become large when they contain high-resolution photos or detailed graphics. Use Bitify&apos;s image tools to prepare supported images for websites, online forms, email and everyday sharing. Choose the output settings you need and check the result before downloading.
+              Image files can become large when they contain high-resolution photos or detailed graphics. Use FileRize&apos;s image tools to prepare supported images for websites, online forms, email and everyday sharing. Choose the output settings you need and check the result before downloading.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
@@ -463,7 +463,7 @@ export function HomePage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            How Bitify Works
+            How FileRize Works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
@@ -516,7 +516,7 @@ export function HomePage() {
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-          Why Use Bitify?
+          Why Use FileRize?
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -558,7 +558,7 @@ export function HomePage() {
               Access from your browser
             </h3>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Open Bitify on a supported desktop or mobile browser without needing a separate desktop application, provided your device and browser support the tool.
+              Open FileRize on a supported desktop or mobile browser without needing a separate desktop application, provided your device and browser support the tool.
             </p>
           </div>
         </div>
@@ -614,7 +614,7 @@ export function HomePage() {
                           to="/contact"
                           className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
                         >
-                          Contact Bitify
+                          Contact FileRize
                         </Link>
                       </p>
                     )}
@@ -630,17 +630,17 @@ export function HomePage() {
         <div className="rounded-2xl border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-br from-blue-50/80 to-indigo-50/60 dark:from-blue-950/30 dark:to-slate-900 p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Find the Right Tool for Your Next Task
+              Find the Right Tool for Your File Task
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Explore Bitify&apos;s available PDF and image utilities and choose the tool that helps you get your task done.
+              Start by choosing the tool that matches what you want to do. Each FileRize tool page lists supported formats, limits, and options so you can review your result with confidence.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
               <Link to="/about" className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
-                About Bitify
+                About FileRize
               </Link>
               <Link to="/contact" className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline">
-                Contact Bitify
+                Contact FileRize
               </Link>
             </div>
           </div>

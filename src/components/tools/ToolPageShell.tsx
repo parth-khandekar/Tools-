@@ -39,7 +39,7 @@ export function ToolPageShell({
         url: `${origin}/tools/${tool.slug}`,
         publisher: {
           '@type': 'Organization',
-          name: 'Bitify',
+          name: 'FileRize',
           url: `${origin}/`,
         },
       },

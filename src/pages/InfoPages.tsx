@@ -35,12 +35,12 @@ function PageBreadcrumb({ current }: { current: string }) {
 }
 
 export function AboutPage() {
-  const structuredData = useBreadcrumbStructuredData('About Bitify', '/about');
+  const structuredData = useBreadcrumbStructuredData('About FileRize', '/about');
 
   usePageMetadata({
-    title: 'About Bitify – Practical Online Tools for Everyday Tasks',
+    title: 'About FileRize – Practical Online Tools for Everyday Tasks',
     description:
-      'Learn about Bitify, an online tools platform focused on making common PDF, image and digital tasks easier to complete.',
+      'Learn about FileRize, an online tools platform focused on making common PDF, image and digital tasks easier to complete.',
     canonicalPath: '/about',
     structuredData,
   });
@@ -50,12 +50,12 @@ export function AboutPage() {
       <div>
         <PageBreadcrumb current="About" />
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
-          About Bitify
+          About FileRize
         </h1>
       </div>
 
       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        Bitify is an online tools platform created to make common digital tasks easier to manage. Instead of searching across multiple websites for everyday utilities, visitors can explore tools for working with PDF files, images and other digital tasks in one place.
+        FileRize is an online tools platform created to make common digital tasks easier to manage. Instead of searching across multiple websites for everyday utilities, visitors can explore tools for working with PDF files, images and other digital tasks in one place.
       </p>
 
       <section className="space-y-2">
@@ -69,10 +69,10 @@ export function AboutPage() {
 
       <section className="space-y-2">
         <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
-          What you can do with Bitify
+          What you can do with FileRize
         </h2>
         <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          The tools available on Bitify help with supported document, image, text, developer, and calculation workflows, such as compressing PDFs, reducing image file sizes, and converting formats in your browser. Each tool page explains its available options and limitations.
+          The tools available on FileRize help with supported document, image, text, developer, and calculation workflows, such as compressing PDFs, reducing image file sizes, and converting formats in your browser. Each tool page explains its available options and limitations.
         </p>
         <div className="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
           <Link to="/tools/pdf-compressor" className="text-blue-600 dark:text-blue-400 hover:underline">
@@ -116,25 +116,25 @@ export function FaqPage() {
   const structuredData = useBreadcrumbStructuredData('FAQ', '/faq');
 
   usePageMetadata({
-    title: 'Bitify FAQ – Help with Online PDF and Image Tools',
+    title: 'FileRize FAQ – Help with Online PDF and Image Tools',
     description:
-      'Find answers about using Bitify, supported file formats, compression settings, file handling and troubleshooting common tool issues.',
+      'Find answers about using FileRize, supported file formats, compression settings, file handling and troubleshooting common tool issues.',
     canonicalPath: '/faq',
     structuredData,
   });
 
   const faqs = [
     {
-      q: 'What is Bitify?',
-      a: 'Bitify is an online tools platform for common digital tasks, including supported PDF, image, text, developer, and calculator workflows.',
+      q: 'What is FileRize?',
+      a: 'FileRize is an online tools platform for common digital tasks, including supported PDF, image, text, developer, and calculator workflows.',
     },
     {
       q: 'Do I need to install software?',
-      a: 'Bitify tools are accessed through a web browser without a separate desktop application. Requirements can differ by tool, browser, and device, so check the relevant page for compatibility and size limits.',
+      a: 'FileRize tools are accessed through a web browser without a separate desktop application. Requirements can differ by tool, browser, and device, so check the relevant page for compatibility and size limits.',
     },
     {
-      q: 'Are Bitify tools free?',
-      a: 'All public browser tools currently available on Bitify can be used without payment or mandatory registration. Check each individual tool page for supported formats and file-size or page-count limits.',
+      q: 'Are FileRize tools free?',
+      a: 'All public browser tools currently available on FileRize can be used without payment or mandatory registration. Check each individual tool page for supported formats and file-size or page-count limits.',
     },
     {
       q: 'Which file formats are supported?',
@@ -149,8 +149,8 @@ export function FaqPage() {
       a: 'It can. The effect depends on the file, output format, and compression settings you choose. Always review the output preview or file readability before replacing the original.',
     },
     {
-      q: 'Are my files stored on Bitify?',
-      a: 'All current utilities process files locally inside your browser tab rather than uploading files to our servers. If you sign in to an optional account, Bitify stores only your profile, preferences, and tool activity metadata (tool name, status, and timestamp). Read the Privacy Policy for full details.',
+      q: 'Are my files stored on FileRize?',
+      a: 'All current utilities process files locally inside your browser tab rather than uploading files to our servers. If you sign in to an optional account, FileRize stores only your profile, preferences, and tool activity metadata (tool name, status, and timestamp). Read the Privacy Policy for full details.',
     },
     {
       q: 'How can I report a problem?',
@@ -192,7 +192,7 @@ export function FaqPage() {
           Privacy Policy
         </Link>
         <Link to="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">
-          Contact Bitify
+          Contact FileRize
         </Link>
       </div>
     </article>
@@ -206,12 +206,12 @@ export function ContactPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const structuredData = useBreadcrumbStructuredData('Contact Bitify', '/contact');
+  const structuredData = useBreadcrumbStructuredData('Contact FileRize', '/contact');
 
   usePageMetadata({
-    title: 'Contact Bitify – Questions, Feedback and Support',
+    title: 'Contact FileRize – Questions, Feedback and Support',
     description:
-      'Contact Bitify with questions, feedback or technical issues. Tell us which tool you used and what happened so we can understand your request.',
+      'Contact FileRize with questions, feedback or technical issues. Tell us which tool you used and what happened so we can understand your request.',
     canonicalPath: '/contact',
     structuredData,
   });
@@ -261,10 +261,10 @@ export function ContactPage() {
       <div>
         <PageBreadcrumb current="Contact" />
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
-          Contact Bitify
+          Contact FileRize
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Need help with a Bitify tool or want to share feedback? Use the contact form below. To help us understand your request, mention the tool you were using, the steps you followed and the browser or device involved.
+          Need help with a FileRize tool or want to share feedback? Use the contact form below. To help us understand your request, mention the tool you were using, the steps you followed and the browser or device involved.
         </p>
       </div>
 
@@ -272,7 +272,7 @@ export function ContactPage() {
         <div className="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/30 p-6 flex items-center gap-3 text-emerald-800 dark:text-emerald-200">
           <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
           <p className="text-sm font-medium">
-            Thanks for contacting Bitify. Your message has been submitted.
+            Thanks for contacting FileRize. Your message has been submitted.
           </p>
         </div>
       ) : (
@@ -341,9 +341,9 @@ export function PrivacyPage() {
   const structuredData = useBreadcrumbStructuredData('Privacy Policy', '/privacy');
 
   usePageMetadata({
-    title: 'Privacy Policy – Bitify',
+    title: 'Privacy Policy – FileRize',
     description:
-      'How Bitify handles browser-based file processing, optional account metadata, and contact form submissions.',
+      'How FileRize handles browser-based file processing, optional account metadata, and contact form submissions.',
     canonicalPath: '/privacy',
     structuredData,
   });
@@ -362,7 +362,7 @@ export function PrivacyPage() {
           In-browser file processing
         </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          All current utilities on Bitify process uploaded files and pasted text locally inside your web browser using standard Web APIs. Files are not uploaded to Bitify servers for compression, conversion, or editing, and temporary browser object URLs are released when cleared or replaced.
+          All current utilities on FileRize process uploaded files and pasted text locally inside your web browser using standard Web APIs. Files are not uploaded to FileRize servers for compression, conversion, or editing, and temporary browser object URLs are released when cleared or replaced.
         </p>
       </section>
 
@@ -371,7 +371,7 @@ export function PrivacyPage() {
           Optional accounts and preferences
         </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          If you choose to sign in with an optional Bitify account, Bitify stores only your profile display name, email address, theme and language preferences, and tool activity metadata (tool name, status, and timestamp). Document contents, file names, and processed outputs are never saved.
+          If you choose to sign in with an optional FileRize account, FileRize stores only your profile display name, email address, theme and language preferences, and tool activity metadata (tool name, status, and timestamp). Document contents, file names, and processed outputs are never saved.
         </p>
       </section>
 
@@ -389,7 +389,7 @@ export function PrivacyPage() {
       </section>
 
       <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-        Note: Formal legal operator contact details, jurisdiction-specific rights, and any analytics or third-party processor disclosures should be reviewed and populated by the Bitify site operator before legal reliance.
+        Note: Formal legal operator contact details, jurisdiction-specific rights, and any analytics or third-party processor disclosures should be reviewed and populated by the FileRize site operator before legal reliance.
       </section>
     </article>
   );
@@ -399,9 +399,9 @@ export function TermsPage() {
   const structuredData = useBreadcrumbStructuredData('Terms of Service', '/terms');
 
   usePageMetadata({
-    title: 'Terms of Service – Bitify',
+    title: 'Terms of Service – FileRize',
     description:
-      'Terms and general service disclaimer governing use of Bitify browser-based online tools.',
+      'Terms and general service disclaimer governing use of FileRize browser-based online tools.',
     canonicalPath: '/terms',
     structuredData,
   });
@@ -417,10 +417,10 @@ export function TermsPage() {
 
       <section className="space-y-2">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          Using Bitify tools
+          Using FileRize tools
         </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Bitify provides browser-based PDF, image, text, developer, and calculation utilities for lawful everyday use. Do not misuse or disrupt public feedback or API endpoints with automated traffic or spam.
+          FileRize provides browser-based PDF, image, text, developer, and calculation utilities for lawful everyday use. Do not misuse or disrupt public feedback or API endpoints with automated traffic or spam.
         </p>
       </section>
 
@@ -438,7 +438,7 @@ export function TermsPage() {
           Disclaimer
         </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          Bitify utilities are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. Compression savings, conversion compatibility, and exact target file sizes depend on your source file, format, and browser capabilities and cannot be guaranteed for every document or image.
+          FileRize utilities are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. Compression savings, conversion compatibility, and exact target file sizes depend on your source file, format, and browser capabilities and cannot be guaranteed for every document or image.
         </p>
       </section>
 

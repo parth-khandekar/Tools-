@@ -8,7 +8,7 @@ type ErrorCorrection = 'L' | 'M' | 'Q' | 'H';
 
 export default function QrCodeGeneratorTool() {
   const { recordToolActivity } = useAuth();
-  const [content, setContent] = useState('https://toolspace.app');
+  const [content, setContent] = useState('https://filerize.app');
   const [size, setSize] = useState<number>(320);
   const [ecLevel, setEcLevel] = useState<ErrorCorrection>('M');
   const [fgColor, setFgColor] = useState('#0f172a');
@@ -67,14 +67,14 @@ export default function QrCodeGeneratorTool() {
     if (!dataUrl) return;
     const res = await fetch(dataUrl);
     const blob = await res.blob();
-    triggerBlobDownload(blob, 'toolspace-qr.png');
+    triggerBlobDownload(blob, 'filerize-qr.png');
     recordToolActivity('qr-code-generator', 'QR Code Generator', 'completed');
   };
 
   const handleDownloadSvg = () => {
     if (!svgMarkup) return;
     const blob = new Blob([svgMarkup], { type: 'image/svg+xml' });
-    triggerBlobDownload(blob, 'toolspace-qr.svg');
+    triggerBlobDownload(blob, 'filerize-qr.svg');
     recordToolActivity('qr-code-generator', 'QR Code Generator', 'completed');
   };
 

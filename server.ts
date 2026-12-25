@@ -32,11 +32,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Bitify server listening on http://0.0.0.0:${PORT}`);
+    console.log(`FileRize server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Bitify server:', err);
+  console.error('Failed to start FileRize server:', err);
   process.exit(1);
 });
