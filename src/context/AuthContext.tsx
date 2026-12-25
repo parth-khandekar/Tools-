@@ -3,6 +3,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import {
   auth,
   authFetch,
+  consumeGoogleRedirectResult,
   getSessionToken,
   isFirebaseConfigured,
   logOut,
@@ -87,6 +88,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
       return;
     }
+    void consumeGoogleRedirectResult().catch((err) => {
+      const msg = err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
+      setAuthError(msg);
+    });
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       if (nextUser) {
         setSessionToken(null);
@@ -171,14 +176,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogleProvider = async (): Promise<boolean> => {
     setAuthError(null);
     try {
-      await signInWithGoogle();
-      setAuthModalOpen(false);
-      return true;
+      const res = await signInWithGoogle();
+      if (res) {
+        setAuthModalOpen(false);
+        return true;
+      }
+      return false;
     } catch (err) {
-      const message =
+      const code = (err as { code?: string } | null)?.code;
+      const rawMessage =
         err instanceof Error ? err.message : 'Unable to sign in right now. Please try again.';
-      if (!message.includes('popup-closed-by-user')) {
-        setAuthError(message);
+      if (code === 'auth/popup-closed-by-user' || rawMessage.includes('popup-closed-by-user')) {
+        return false;
+      }
+      if (code === 'auth/popup-blocked' || rawMessage.includes('popup-blocked')) {
+        setAuthError(
+          'Your browser blocked the Google sign-in popup. Allow popups for this site in your address bar and try again, or sign in with email below.',
+        );
+      } else if (code === 'auth/unauthorized-domain' || rawMessage.includes('unauthorized-domain')) {
+        setAuthError(
+          'This domain is not yet authorized in Firebase Authentication settings. Please add it to Authorized Domains or use email sign-in below.',
+        );
+      } else {
+        setAuthError(rawMessage);
       }
       return false;
     }

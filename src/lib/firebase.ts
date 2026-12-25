@@ -1,8 +1,10 @@
 import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type Auth,
 } from 'firebase/auth';
@@ -77,11 +79,26 @@ export function getSessionToken(): string | null {
   return inMemorySessionToken;
 }
 
-export const signInWithGoogle = () => {
+export const signInWithGoogle = async () => {
   if (!auth) {
     throw new Error('Google sign-in is not configured for this deployment.');
   }
-  return signInWithPopup(auth, googleAuthProvider);
+  try {
+    return await signInWithPopup(auth, googleAuthProvider);
+  } catch (err) {
+    const code = (err as { code?: string } | null)?.code;
+    const isTopLevelWindow = typeof window !== 'undefined' && window.self === window.top;
+    if (code === 'auth/popup-blocked' && isTopLevelWindow) {
+      await signInWithRedirect(auth, googleAuthProvider);
+      return null;
+    }
+    throw err;
+  }
+};
+
+export const consumeGoogleRedirectResult = () => {
+  if (!auth) return Promise.resolve(null);
+  return getRedirectResult(auth);
 };
 
 export const logOut = () => {
