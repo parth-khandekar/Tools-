@@ -1,8 +1,10 @@
 import crypto from 'node:crypto';
 import express from 'express';
 import { z } from 'zod';
-import { optionalAuth, requireAuth, type AuthRequest } from '../middleware/auth.ts';
-import { hashPassword, signSessionToken, verifyPassword } from '../lib/passwordAuth.ts';
+import { optionalAuth, requireAuth, type AuthRequest } from '../middleware/auth.js';
+import { hashPassword, signSessionToken, verifyPassword } from '../lib/passwordAuth.js';
+import { firebaseProjectId } from '../lib/firebase-admin.js';
+import { isDatabaseConfigured } from '../db/index.js';
 import {
   addToolHistoryEntry,
   clearUserHistory,
@@ -14,8 +16,8 @@ import {
   submitToolFeedback,
   updateUserPreferences,
   updateUserProfile,
-} from '../db/queries.ts';
-import { TOOL_SLUGS, CATEGORY_SLUGS } from '../config/toolSlugs.ts';
+} from '../db/queries.js';
+import { TOOL_SLUGS, CATEGORY_SLUGS } from '../config/toolSlugs.js';
 
 // Bounded in-memory sliding window rate limiter
 export function createRateLimiter(limit: number, windowMs: number, maxTrackedIps = 5000) {
@@ -161,7 +163,27 @@ export function createApp() {
 
   // Health endpoint
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true });
+    res.json({
+      ok: true,
+      databaseConfigured: isDatabaseConfigured(),
+      firebaseConfigured: Boolean(firebaseProjectId),
+    });
+  });
+
+  // Fail fast with actionable JSON on DB-backed API routes when database env vars are not set
+  app.use('/api', (req, res, next) => {
+    if (req.path === '/health' || req.path === '/auth/me') {
+      next();
+      return;
+    }
+    if (!isDatabaseConfigured()) {
+      res.status(503).json({
+        error:
+          'Server database is not configured yet. Add SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD, and SQL_SSL=true in your deployment environment variables.',
+      });
+      return;
+    }
+    next();
   });
 
   // Email & Password Account Auth
@@ -408,6 +430,29 @@ export function createApp() {
       res.status(500).json({ error: 'Failed to submit feedback' });
     }
   });
+
+  // Return JSON 404 for unknown API routes rather than Express HTML or SPA fallback
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  // Global Express JSON error handler for API requests
+  app.use(
+    (
+      err: unknown,
+      req: express.Request,
+      res: express.Response,
+      _next: express.NextFunction,
+    ) => {
+      console.error('Unhandled server error:', err);
+      if (res.headersSent) return;
+      if (req.path.startsWith('/api')) {
+        res.status(500).json({ error: 'Internal server error.' });
+        return;
+      }
+      res.status(500).type('text/plain').send('Internal Server Error');
+    },
+  );
 
   return app;
 }

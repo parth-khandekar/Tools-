@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
-import { adminAuth, firebaseProjectId } from '../lib/firebase-admin.ts';
-import { verifySessionToken } from '../lib/passwordAuth.ts';
-import { findUserByUid } from '../db/queries.ts';
+import { adminAuth, firebaseProjectId } from '../lib/firebase-admin.js';
+import { verifySessionToken } from '../lib/passwordAuth.js';
+import { findUserByUid } from '../db/queries.js';
 
 export interface AuthenticatedUser {
   uid: string;

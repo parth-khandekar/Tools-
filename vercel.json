@@ -4,9 +4,9 @@
   "outputDirectory": "dist",
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/robots.txt", "destination": "/api/index" },
-    { "source": "/sitemap.xml", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" },
+    { "source": "/robots.txt", "destination": "/api/index?__path=/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/index?__path=/sitemap.xml" },
     {
       "source": "/((?!api/|assets/|favicon\\.ico$|favicon\\.png$|logo-mark\\.png$|robots\\.txt$|sitemap\\.xml$).*)",
       "destination": "/index.html"

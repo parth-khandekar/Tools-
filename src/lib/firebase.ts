@@ -6,6 +6,7 @@ import {
   signOut,
   type Auth,
 } from 'firebase/auth';
+import { BITIFY_PUBLIC_FIREBASE_CONFIG } from '../config/firebasePublicConfig.ts';
 
 type AppletFirebaseConfig = FirebaseOptions & {
   projectId?: string;
@@ -22,13 +23,30 @@ const bundledConfig: AppletFirebaseConfig | undefined =
   bundledModule?.default ?? bundledModule;
 
 const firebaseConfig: FirebaseOptions = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || bundledConfig?.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || bundledConfig?.authDomain,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || bundledConfig?.projectId,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || bundledConfig?.storageBucket,
+  apiKey:
+    import.meta.env.VITE_FIREBASE_API_KEY ||
+    bundledConfig?.apiKey ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.apiKey,
+  authDomain:
+    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ||
+    bundledConfig?.authDomain ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.authDomain,
+  projectId:
+    import.meta.env.VITE_FIREBASE_PROJECT_ID ||
+    bundledConfig?.projectId ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.projectId,
+  storageBucket:
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET ||
+    bundledConfig?.storageBucket ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.storageBucket,
   messagingSenderId:
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || bundledConfig?.messagingSenderId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || bundledConfig?.appId,
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ||
+    bundledConfig?.messagingSenderId ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.messagingSenderId,
+  appId:
+    import.meta.env.VITE_FIREBASE_APP_ID ||
+    bundledConfig?.appId ||
+    BITIFY_PUBLIC_FIREBASE_CONFIG.appId,
 };
 
 export const isFirebaseConfigured = Boolean(

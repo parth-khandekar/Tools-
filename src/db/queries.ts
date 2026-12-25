@@ -1,6 +1,6 @@
 import { and, desc, eq, sql } from 'drizzle-orm';
-import { db } from './index.ts';
-import { feedback, toolHistory, userPreferences, users } from './schema.ts';
+import { db } from './index.js';
+import { feedback, toolHistory, userPreferences, users } from './schema.js';
 
 export async function getOrCreateUser(params: {
   uid: string;

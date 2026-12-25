@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { initializeApp, getApps, getApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
+import { BITIFY_PUBLIC_FIREBASE_CONFIG } from '../config/firebasePublicConfig.js';
 
 function resolveProjectId(): string | undefined {
   const fromEnv =
@@ -23,7 +24,7 @@ function resolveProjectId(): string | undefined {
     // Ignore missing or unreadable local config in serverless deployments
   }
 
-  return undefined;
+  return BITIFY_PUBLIC_FIREBASE_CONFIG.projectId;
 }
 
 export const firebaseProjectId = resolveProjectId();
