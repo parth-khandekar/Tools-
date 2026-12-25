@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { optionalAuth, requireAuth, type AuthRequest } from '../middleware/auth.js';
 import { hashPassword, signSessionToken, verifyPassword } from '../lib/passwordAuth.js';
 import { firebaseProjectId } from '../lib/firebase-admin.js';
-import { isDatabaseConfigured } from '../db/index.js';
+import { ensureDatabaseSchema, isDatabaseConfigured } from '../db/index.js';
 import {
   addToolHistoryEntry,
   clearUserHistory,
@@ -171,7 +171,7 @@ export function createApp() {
   });
 
   // Fail fast with actionable JSON on DB-backed API routes when database env vars are not set
-  app.use('/api', (req, res, next) => {
+  app.use('/api', async (req, res, next) => {
     if (req.path === '/health' || req.path === '/auth/me') {
       next();
       return;
@@ -179,11 +179,17 @@ export function createApp() {
     if (!isDatabaseConfigured()) {
       res.status(503).json({
         error:
-          'Server database is not configured yet. Add SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD, and SQL_SSL=true in your deployment environment variables.',
+          'Server database is not configured yet. Connect a Postgres database (DATABASE_URL / POSTGRES_URL) or add SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD, and SQL_SSL=true in Vercel Environment Variables.',
       });
       return;
     }
-    next();
+    try {
+      await ensureDatabaseSchema();
+      next();
+    } catch (error) {
+      console.error('Database schema initialization failed:', error);
+      res.status(500).json({ error: 'Database connection or schema initialization failed.' });
+    }
   });
 
   // Email & Password Account Auth
