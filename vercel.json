@@ -6,7 +6,7 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" },
     {
-      "source": "/((?!api/|assets/|favicon\\.ico$|favicon\\.png$|favicon-[0-9]+\\.png$|apple-touch-icon\\.png$|logo-mark\\.png$|filerize-.*\\.png$|site\\.webmanifest$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!api/|assets/|favicon\\.ico$|favicon\\.png$|favicon-[0-9]+\\.png$|apple-touch-icon\\.png$|logo-mark\\.png$|filerize-.*\\.png$|site\\.webmanifest$|sitemap\\.xml$|[^/]+\\.txt$).*)",
       "destination": "/index.html"
     }
   ]

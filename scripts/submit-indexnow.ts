@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  buildIndexNowPayload,
+  DEFAULT_INDEXNOW_HOST,
+  extractSitemapUrls,
+  isValidIndexNowKey,
+  submitIndexNow,
+  verifyKeyFileLive,
+} from '../src/lib/indexnow.js';
+
+function resolveIndexNowKey(publicDir: string): string {
+  const fromEnv = process.env.INDEXNOW_KEY?.trim();
+  if (fromEnv && isValidIndexNowKey(fromEnv)) {
+    return fromEnv;
+  }
+
+  const entries = fs.readdirSync(publicDir);
+  for (const name of entries) {
+    if (!name.endsWith('.txt') || name === 'robots.txt') continue;
+    const stem = name.slice(0, -4);
+    const content = fs.readFileSync(path.join(publicDir, name), 'utf8').trim();
+    if (isValidIndexNowKey(stem) && content === stem) {
+      return stem;
+    }
+  }
+
+  throw new Error('No valid IndexNow key file (<key>.txt) found in public/.');
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const dryRun = args.includes('--dry-run');
+  const skipLiveCheck = args.includes('--skip-live-check');
+  const explicitUrls = args.filter((arg) => !arg.startsWith('--'));
+
+  const publicDir = path.resolve(process.cwd(), 'public');
+  const key = resolveIndexNowKey(publicDir);
+  const host = (process.env.INDEXNOW_HOST || DEFAULT_INDEXNOW_HOST).trim();
+  const keyLocation = `https://${host}/${key}.txt`;
+
+  let urlList = explicitUrls;
+  if (urlList.length === 0) {
+    const sitemapPath = path.join(publicDir, 'sitemap.xml');
+    const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+    urlList = extractSitemapUrls(sitemapXml, host);
+  }
+
+  const payload = buildIndexNowPayload({
+    host,
+    key,
+    keyLocation,
+    urlList,
+  });
+
+  if (dryRun) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+
+  if (!skipLiveCheck) {
+    const check = await verifyKeyFileLive(payload.keyLocation, payload.key);
+    if (!check.verified) {
+      console.error(check.detail);
+      process.exitCode = 1;
+      return;
+    }
+  }
+
+  const result = await submitIndexNow(payload);
+  console.log(`${result.message} (HTTP ${result.status})`);
+  if (!result.ok) {
+    process.exitCode = 1;
+  }
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+});
