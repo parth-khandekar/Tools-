@@ -21,7 +21,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { extensions: ['html'] }));
     app.get('/{*path}', (req, res) => {
       if (isPageRateLimited(req.ip || 'unknown')) {
         res.status(429).send('Too many requests');

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {writePrerenderedDistFiles} from './src/lib/prerenderHtml';
 
 export default defineConfig(({mode}) => {
   const isGhPages = mode === 'gh-pages' || process.env.GITHUB_PAGES === 'true';
@@ -30,6 +31,11 @@ export default defineConfig(({mode}) => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const indexHtmlPath = path.join(distDir, 'index.html');
+          if (!isGhPages && fs.existsSync(indexHtmlPath)) {
+            const templateHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+            writePrerenderedDistFiles(distDir, templateHtml);
           }
           if (isGhPages && fs.existsSync(distDir)) {
             const indexHtml = path.join(distDir, 'index.html');

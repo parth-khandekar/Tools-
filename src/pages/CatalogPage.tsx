@@ -88,7 +88,7 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
         </nav>
 
         <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {category ? category.name : 'All Online Tools'}
+          {category ? `Online ${category.name}` : 'All Online File Tools'}
         </h1>
         <p className="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
           {category

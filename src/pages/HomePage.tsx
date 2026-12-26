@@ -142,7 +142,7 @@ export function HomePage() {
               className="font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
-              Simple Online Tools for Everyday File Tasks
+              Online File Tools for PDF, Images &amp; Text
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
               FileRize brings practical file tools together in one place. Compress PDFs, resize or convert images, format JSON, and complete everyday file tasks locally in your browser—then review the output before downloading.
