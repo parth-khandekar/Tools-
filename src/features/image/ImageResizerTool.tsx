@@ -253,6 +253,8 @@ export default function ImageResizerTool() {
           <img
             src={outputUrl}
             alt="Resized image preview"
+            loading="lazy"
+            decoding="async"
             className="max-h-72 rounded-lg object-contain"
           />
         </div>

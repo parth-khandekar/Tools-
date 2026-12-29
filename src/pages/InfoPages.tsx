@@ -113,15 +113,7 @@ export function AboutPage() {
 }
 
 export function FaqPage() {
-  const structuredData = useBreadcrumbStructuredData('FAQ', '/faq');
-
-  usePageMetadata({
-    title: 'FileRize FAQ – Help with Online PDF and Image Tools',
-    description:
-      'Find answers about using FileRize, supported file formats, compression settings, file handling and troubleshooting common tool issues.',
-    canonicalPath: '/faq',
-    structuredData,
-  });
+  const breadcrumb = useBreadcrumbStructuredData('FAQ', '/faq');
 
   const faqs = [
     {
@@ -157,6 +149,30 @@ export function FaqPage() {
       a: 'Use the Contact page and tell us which tool you used, what step failed, and which browser or device you were using. Avoid sending passwords, payment details, or confidential file contents.',
     },
   ];
+
+  const structuredData = [
+    breadcrumb,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ];
+
+  usePageMetadata({
+    title: 'FileRize FAQ – Help with Online PDF and Image Tools',
+    description:
+      'Find answers about using FileRize, supported file formats, compression settings, file handling and troubleshooting common tool issues.',
+    canonicalPath: '/faq',
+    structuredData,
+  });
 
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">

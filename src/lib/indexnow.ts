@@ -2,6 +2,11 @@ export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 export const DEFAULT_INDEXNOW_HOST = 'www.filerize.online';
 
 const KEY_PATTERN = /^[a-zA-Z0-9-]{8,128}$/;
+const MAX_URLS_PER_BATCH = 10_000;
+const DEFAULT_DEDUPE_WINDOW_MS = 5 * 60_000;
+const recentSubmissions = new Map<string, number>();
+
+export type IndexNowEventType = 'created' | 'updated' | 'deleted';
 
 export interface IndexNowPayload {
   host: string;
@@ -15,6 +20,8 @@ export interface IndexNowSubmitResult {
   status: number;
   endpoint: string;
   submittedCount: number;
+  skippedDuplicateCount?: number;
+  eventType?: IndexNowEventType;
   message: string;
 }
 
@@ -88,7 +95,7 @@ export function buildIndexNowPayload(input: {
   if (filteredUrls.length === 0) {
     throw new Error('At least one valid URL is required for IndexNow submission.');
   }
-  if (filteredUrls.length > 10_000) {
+  if (filteredUrls.length > MAX_URLS_PER_BATCH) {
     throw new Error('IndexNow accepts at most 10,000 URLs per request.');
   }
 
@@ -163,5 +170,104 @@ export async function submitIndexNow(
     endpoint,
     submittedCount: payload.urlList.length,
     message: responseText || `IndexNow returned HTTP ${response.status}.`,
+  };
+}
+
+export function clearIndexNowDedupeCache(): void {
+  recentSubmissions.clear();
+}
+
+export async function notifyIndexNowUrls(options: {
+  urls: string[];
+  eventType?: IndexNowEventType;
+  host?: string;
+  key?: string;
+  keyLocation?: string;
+  dedupeWindowMs?: number;
+  now?: number;
+  fetchImpl?: typeof fetch;
+  endpoint?: string;
+}): Promise<IndexNowSubmitResult> {
+  const host = (options.host || process.env.INDEXNOW_HOST || DEFAULT_INDEXNOW_HOST).trim();
+  const key = (options.key || process.env.INDEXNOW_KEY || '').trim();
+  if (!key) {
+    throw new Error('INDEXNOW_KEY is not configured in server environment variables.');
+  }
+
+  const keyLocation =
+    options.keyLocation?.trim() ||
+    process.env.INDEXNOW_KEY_LOCATION?.trim() ||
+    `https://${host}/${key}.txt`;
+
+  const eventType = options.eventType ?? 'updated';
+  const dedupeWindowMs = options.dedupeWindowMs ?? DEFAULT_DEDUPE_WINDOW_MS;
+  const now = options.now ?? Date.now();
+  const endpoint = options.endpoint ?? INDEXNOW_ENDPOINT;
+
+  // Validate and normalize URLs against preferred canonical host before deduplication
+  const validated = buildIndexNowPayload({
+    host,
+    key,
+    keyLocation,
+    urlList: options.urls,
+  });
+
+  const urlsToSubmit: string[] = [];
+  let skippedDuplicateCount = 0;
+
+  for (const url of validated.urlList) {
+    const cacheKey = `${eventType}:${url}`;
+    const lastSent = recentSubmissions.get(cacheKey);
+    if (dedupeWindowMs > 0 && lastSent !== undefined && now - lastSent < dedupeWindowMs) {
+      skippedDuplicateCount++;
+      continue;
+    }
+    urlsToSubmit.push(url);
+  }
+
+  if (urlsToSubmit.length === 0) {
+    return {
+      ok: true,
+      status: 200,
+      endpoint,
+      submittedCount: 0,
+      skippedDuplicateCount,
+      eventType,
+      message: `Skipped ${skippedDuplicateCount} duplicate IndexNow ${eventType} submission(s) within cooldown window.`,
+    };
+  }
+
+  // Prune expired cache entries to keep memory bounded
+  if (recentSubmissions.size > 5000) {
+    for (const [k, ts] of recentSubmissions) {
+      if (now - ts >= dedupeWindowMs) {
+        recentSubmissions.delete(k);
+      }
+    }
+  }
+
+  const result = await submitIndexNow(
+    {
+      host,
+      key,
+      keyLocation,
+      urlList: urlsToSubmit,
+    },
+    options.fetchImpl,
+    endpoint,
+  );
+
+  if (result.ok) {
+    for (const url of urlsToSubmit) {
+      recentSubmissions.set(`${eventType}:${url}`, now);
+    }
+  } else {
+    console.error(`[IndexNow] ${eventType} submission failed (HTTP ${result.status}): ${result.message}`);
+  }
+
+  return {
+    ...result,
+    skippedDuplicateCount,
+    eventType,
   };
 }

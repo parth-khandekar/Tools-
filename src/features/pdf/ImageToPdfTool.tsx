@@ -144,6 +144,8 @@ export default function ImageToPdfTool() {
               <img
                 src={url}
                 alt={`Page ${idx + 1}: ${files[idx]?.name ?? 'Image'}`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <span className="absolute bottom-1 right-1 bg-slate-900/80 text-white text-[11px] font-mono px-1.5 py-0.5 rounded tabular-nums">

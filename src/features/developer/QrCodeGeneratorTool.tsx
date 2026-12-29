@@ -241,6 +241,10 @@ export default function QrCodeGeneratorTool() {
             <img
               src={dataUrl}
               alt="Generated QR code preview"
+              width={224}
+              height={224}
+              loading="lazy"
+              decoding="async"
               className="w-56 h-56 rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
             />
             <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">

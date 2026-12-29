@@ -27,7 +27,7 @@ async function startServer() {
         res.status(429).send('Too many requests');
         return;
       }
-      res.sendFile(path.join(distDir, 'index.html'));
+      res.status(404).sendFile(path.join(distDir, '404.html'));
     });
   }
 

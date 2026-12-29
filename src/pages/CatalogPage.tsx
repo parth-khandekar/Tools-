@@ -49,11 +49,31 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
         : [{ '@type': 'ListItem', position: 2, name: 'All Tools', item: `${origin}/tools` }]),
     ];
 
-    return {
+    const breadcrumb = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement,
     };
+
+    if (category?.faqs?.length) {
+      return [
+        breadcrumb,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: category.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ];
+    }
+
+    return breadcrumb;
   }, [category]);
 
   usePageMetadata({

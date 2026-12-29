@@ -340,6 +340,8 @@ export default function ImageCropperTool() {
           <img
             src={outputUrl}
             alt="Cropped result preview"
+            loading="lazy"
+            decoding="async"
             className="max-h-72 rounded-lg object-contain"
           />
         </div>

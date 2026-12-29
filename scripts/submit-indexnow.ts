@@ -5,8 +5,9 @@ import {
   DEFAULT_INDEXNOW_HOST,
   extractSitemapUrls,
   isValidIndexNowKey,
-  submitIndexNow,
+  notifyIndexNowUrls,
   verifyKeyFileLive,
+  type IndexNowEventType,
 } from '../src/lib/indexnow.js';
 
 function resolveIndexNowKey(publicDir: string): string {
@@ -28,16 +29,26 @@ function resolveIndexNowKey(publicDir: string): string {
   throw new Error('No valid IndexNow key file (<key>.txt) found in public/.');
 }
 
+function parseEventArg(args: string[]): IndexNowEventType {
+  const flag = args.find((arg) => arg.startsWith('--event='));
+  const value = flag?.split('=')[1];
+  if (value === 'created' || value === 'updated' || value === 'deleted') {
+    return value;
+  }
+  return 'updated';
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
   const skipLiveCheck = args.includes('--skip-live-check');
+  const eventType = parseEventArg(args);
   const explicitUrls = args.filter((arg) => !arg.startsWith('--'));
 
   const publicDir = path.resolve(process.cwd(), 'public');
   const key = resolveIndexNowKey(publicDir);
   const host = (process.env.INDEXNOW_HOST || DEFAULT_INDEXNOW_HOST).trim();
-  const keyLocation = `https://${host}/${key}.txt`;
+  const keyLocation = process.env.INDEXNOW_KEY_LOCATION?.trim() || `https://${host}/${key}.txt`;
 
   let urlList = explicitUrls;
   if (urlList.length === 0) {
@@ -54,7 +65,7 @@ async function main() {
   });
 
   if (dryRun) {
-    console.log(JSON.stringify(payload, null, 2));
+    console.log(JSON.stringify({ eventType, ...payload }, null, 2));
     return;
   }
 
@@ -67,7 +78,14 @@ async function main() {
     }
   }
 
-  const result = await submitIndexNow(payload);
+  const result = await notifyIndexNowUrls({
+    urls: payload.urlList,
+    eventType,
+    host: payload.host,
+    key: payload.key,
+    keyLocation: payload.keyLocation,
+    dedupeWindowMs: 0,
+  });
   console.log(`${result.message} (HTTP ${result.status})`);
   if (!result.ok) {
     process.exitCode = 1;

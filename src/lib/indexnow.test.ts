@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   buildIndexNowPayload,
+  clearIndexNowDedupeCache,
   DEFAULT_INDEXNOW_HOST,
   extractSitemapUrls,
   isValidIndexNowKey,
+  notifyIndexNowUrls,
   submitIndexNow,
   verifyKeyFileLive,
 } from './indexnow';
@@ -98,4 +100,48 @@ test('submitIndexNow handles 200/202 success and error responses cleanly', async
   );
   assert.equal(rejected.ok, false);
   assert.equal(rejected.status, 403);
+});
+
+test('notifyIndexNowUrls supports created/updated/deleted events and suppresses duplicates within cooldown', async () => {
+  clearIndexNowDedupeCache();
+  let calls = 0;
+  const mockFetch = (async () => {
+    calls++;
+    return new Response('', { status: 200 });
+  }) as typeof fetch;
+
+  const first = await notifyIndexNowUrls({
+    urls: ['https://www.filerize.online/tools/pdf-compressor'],
+    eventType: 'updated',
+    key: '8e90376f22c0d1493a76fe28ab4d46bc',
+    now: 1000,
+    fetchImpl: mockFetch,
+  });
+  assert.equal(first.ok, true);
+  assert.equal(first.submittedCount, 1);
+  assert.equal(calls, 1);
+
+  const dup = await notifyIndexNowUrls({
+    urls: ['https://www.filerize.online/tools/pdf-compressor'],
+    eventType: 'updated',
+    key: '8e90376f22c0d1493a76fe28ab4d46bc',
+    now: 2000,
+    fetchImpl: mockFetch,
+  });
+  assert.equal(dup.ok, true);
+  assert.equal(dup.submittedCount, 0);
+  assert.equal(dup.skippedDuplicateCount, 1);
+  assert.equal(calls, 1);
+
+  const deleted = await notifyIndexNowUrls({
+    urls: ['https://www.filerize.online/tools/pdf-compressor'],
+    eventType: 'deleted',
+    key: '8e90376f22c0d1493a76fe28ab4d46bc',
+    now: 2000,
+    fetchImpl: mockFetch,
+  });
+  assert.equal(deleted.ok, true);
+  assert.equal(deleted.submittedCount, 1);
+  assert.equal(deleted.eventType, 'deleted');
+  assert.equal(calls, 2);
 });

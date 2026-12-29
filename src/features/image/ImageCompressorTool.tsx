@@ -220,6 +220,8 @@ export default function ImageCompressorTool() {
           <img
             src={outputUrl}
             alt="Compressed preview"
+            loading="lazy"
+            decoding="async"
             className="max-h-72 rounded-lg object-contain"
           />
         </div>

@@ -17,7 +17,8 @@ import {
   updateUserPreferences,
   updateUserProfile,
 } from '../db/queries.js';
-import { TOOL_SLUGS, CATEGORY_SLUGS } from '../config/toolSlugs.js';
+import { generateRobotsTxt, generateSitemapXml } from '../lib/prerenderHtml.js';
+import { notifyIndexNowUrls } from '../lib/indexnow.js';
 
 // Bounded in-memory sliding window rate limiter
 export function createRateLimiter(limit: number, windowMs: number, maxTrackedIps = 5000) {
@@ -120,45 +121,13 @@ export function createApp() {
   // SEO: robots.txt
   app.get('/robots.txt', (req, res) => {
     const baseUrl = getSafeBaseUrl(req);
-    res.type('text/plain').send(
-      [
-        'User-agent: *',
-        'Allow: /',
-        'Disallow: /dashboard',
-        'Disallow: /api/',
-        `Sitemap: ${baseUrl}/sitemap.xml`,
-      ].join('\n'),
-    );
+    res.type('text/plain').send(generateRobotsTxt(baseUrl));
   });
 
   // SEO: sitemap.xml
   app.get('/sitemap.xml', (req, res) => {
     const baseUrl = getSafeBaseUrl(req);
-
-    const staticPaths = [
-      '/',
-      '/tools',
-      '/about',
-      '/contact',
-      '/faq',
-      '/privacy',
-      '/terms',
-      ...CATEGORY_SLUGS.map((slug) => `/${slug}`),
-      ...TOOL_SLUGS.map((slug) => `/tools/${slug}`),
-    ];
-
-    const urls = staticPaths
-      .map(
-        (p) =>
-          `  <url>\n    <loc>${baseUrl}${p}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`,
-      )
-      .join('\n');
-
-    res
-      .type('application/xml')
-      .send(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`,
-      );
+    res.type('application/xml').send(generateSitemapXml(baseUrl));
   });
 
   // Health endpoint
@@ -170,9 +139,49 @@ export function createApp() {
     });
   });
 
+  // Server-side IndexNow submission endpoint (protected by INDEXNOW_ADMIN_SECRET; never triggered on visitor requests)
+  const indexNowRequestSchema = z.object({
+    urls: z.array(z.string().trim().url()).min(1).max(10_000),
+    eventType: z.enum(['created', 'updated', 'deleted']).optional(),
+  });
+
+  app.post('/api/indexnow', async (req, res) => {
+    const adminSecret = process.env.INDEXNOW_ADMIN_SECRET?.trim();
+    if (!adminSecret) {
+      res.status(503).json({ error: 'IndexNow admin endpoint is not configured.' });
+      return;
+    }
+
+    const authHeader = req.get('authorization') ?? '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const tokenBuf = Buffer.from(token);
+    const secretBuf = Buffer.from(adminSecret);
+    if (tokenBuf.length !== secretBuf.length || !crypto.timingSafeEqual(tokenBuf, secretBuf)) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+
+    const parsed = indexNowRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Invalid IndexNow payload' });
+      return;
+    }
+
+    try {
+      const result = await notifyIndexNowUrls({
+        urls: parsed.data.urls,
+        eventType: parsed.data.eventType ?? 'updated',
+      });
+      res.status(result.ok ? 200 : 502).json(result);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'IndexNow submission failed';
+      res.status(400).json({ error: message });
+    }
+  });
+
   // Fail fast with actionable JSON on DB-backed API routes when database env vars are not set
   app.use('/api', async (req, res, next) => {
-    if (req.path === '/health' || req.path === '/auth/me') {
+    if (req.path === '/health' || req.path === '/auth/me' || req.path === '/indexnow') {
       next();
       return;
     }

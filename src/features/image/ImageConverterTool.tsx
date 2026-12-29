@@ -214,6 +214,8 @@ export default function ImageConverterTool() {
           <img
             src={outputUrl}
             alt="Converted image preview"
+            loading="lazy"
+            decoding="async"
             className="max-h-72 rounded-lg object-contain"
           />
         </div>

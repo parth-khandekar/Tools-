@@ -91,7 +91,7 @@ export function HomePage() {
         '@type': 'Organization',
         name: 'FileRize',
         url: `${origin}/`,
-        logo: `${origin}/filerize-logo-horizontal.png`,
+        logo: `${origin}/filerize-icon-512.png`,
       },
       {
         '@context': 'https://schema.org',

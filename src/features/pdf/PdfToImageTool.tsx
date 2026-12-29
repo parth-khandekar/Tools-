@@ -239,6 +239,8 @@ export default function PdfToImageTool() {
                 <img
                   src={item.previewUrl}
                   alt={`Rendered page ${item.pageNumber}`}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
