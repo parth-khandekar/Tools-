@@ -82,3 +82,16 @@ test('generated sitemap.xml and robots.txt match public files with canonical dom
   assert.equal(generatedRobots.trim(), publicRobots.trim());
   assert.ok(generatedRobots.includes('Sitemap: https://www.filerize.online/sitemap.xml'));
 });
+
+test('AdSense verification snippet, meta tag, and ads.txt match publisher ca-pub-7381503482257628', () => {
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const adsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/ads.txt'), 'utf8');
+
+  assert.ok(
+    indexHtml.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7381503482257628'),
+  );
+  assert.ok(
+    indexHtml.includes('<meta name="google-adsense-account" content="ca-pub-7381503482257628" />'),
+  );
+  assert.equal(adsTxt.trim(), 'google.com, pub-7381503482257628, DIRECT, f08c47fec0942fa0');
+});
