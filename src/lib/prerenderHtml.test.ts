@@ -95,3 +95,10 @@ test('AdSense verification snippet, meta tag, and ads.txt match publisher ca-pub
   );
   assert.equal(adsTxt.trim(), 'google.com, pub-7381503482257628, DIRECT, f08c47fec0942fa0');
 });
+
+test('Google Tag Manager container GTM-TLHMXZ3F is included in head and noscript body', () => {
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('https://www.googletagmanager.com/gtm.js?id=GTM-TLHMXZ3F'));
+  assert.ok(indexHtml.includes('https://www.googletagmanager.com/ns.html?id=GTM-TLHMXZ3F'));
+  assert.ok(indexHtml.includes('window.dataLayer'));
+});
