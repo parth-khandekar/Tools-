@@ -115,20 +115,25 @@ export function getPrerenderRoutes(siteOrigin = SITE_ORIGIN): PrerenderRoute[] {
   routes.push({
     routePath: '/',
     outFileRelative: 'index.html',
-    title: 'FileRize – Online File Tools for PDF, Images & Text',
+    title: 'FileRize – Free Online PDF, Image & File Tools',
     description:
-      'Use FileRize to compress PDFs, optimize and convert images, format JSON, generate QR codes, and handle everyday digital file tasks directly in your browser.',
+      'Free and easy online PDF tools and image utilities in your browser. Compress PDF files, merge or split PDFs, rotate pages, convert JPG to PDF and PDF to JPG.',
     robotsMeta: 'index, follow',
-    h1: 'Online File Tools for PDF, Images & Text',
+    h1: 'Online PDF, Image & File Tools',
     bodyHtml: buildStaticShell({
       eyebrow: 'SMART TOOLS. SIMPLE FILES.',
-      h1: 'Online File Tools for PDF, Images & Text',
+      h1: 'Online PDF, Image & File Tools',
       description:
-        'Use FileRize to compress PDFs, optimize and convert images, format JSON, generate QR codes, and handle everyday digital file tasks directly in your browser.',
+        'Free and easy online PDF tools and image utilities in your browser. Compress PDF files, merge or split PDFs, rotate pages, convert JPG to PDF and PDF to JPG.',
       extraHtml: homeCategoryCardsHtml,
       links: [
         { label: 'All Online File Tools', href: '/tools' },
-        { label: 'Compress PDF Online', href: '/tools/pdf-compressor' },
+        { label: 'Compress PDF', href: '/tools/pdf-compressor' },
+        { label: 'Merge PDF', href: '/tools/merge-pdf' },
+        { label: 'Split PDF', href: '/tools/split-pdf' },
+        { label: 'Rotate PDF', href: '/tools/rotate-pdf' },
+        { label: 'JPG & PNG to PDF', href: '/tools/image-to-pdf' },
+        { label: 'PDF to JPG & PNG', href: '/tools/pdf-to-image' },
         { label: 'Compress Images Online', href: '/tools/image-compressor' },
         { label: 'About FileRize', href: '/about' },
         { label: 'FAQ', href: '/faq' },

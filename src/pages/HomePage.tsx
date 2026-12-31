@@ -103,13 +103,13 @@ export function HomePage() {
   }, []);
 
   usePageMetadata({
-    title: 'FileRize – Online File Tools for PDF, Images & Text',
+    title: 'FileRize – Free Online PDF, Image & File Tools',
     description:
-      'Use FileRize to compress PDFs, optimize and convert images, format JSON, generate QR codes, and handle everyday digital file tasks directly in your browser.',
+      'Free and easy online PDF tools and image utilities in your browser. Compress PDF files, merge or split PDFs, rotate pages, convert JPG to PDF and PDF to JPG.',
     canonicalPath: '/',
     ogTitle: 'FileRize – Smart Tools. Simple Files.',
     ogDescription:
-      "Explore FileRize's browser-based online tools for PDF documents, images, text, and calculations.",
+      'Work with PDF files and images online—compress PDFs, merge, split, rotate, convert JPG to PDF or PDF to JPG, and resize images free in your browser.',
     structuredData,
   });
 
@@ -142,10 +142,10 @@ export function HomePage() {
               className="font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
-              Online File Tools for PDF, Images &amp; Text
+              Online PDF, Image &amp; File Tools
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              FileRize brings practical file tools together in one place. Compress PDFs, resize or convert images, format JSON, and complete everyday file tasks locally in your browser—then review the output before downloading.
+              FileRize brings free and easy-to-use tools for PDF files, images, and text together in one place. Compress PDF documents, merge or split PDFs, rotate pages, convert JPG to PDF or PDF to JPG, and resize or optimize images right in your browser—then review the output before downloading.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
@@ -163,7 +163,7 @@ export function HomePage() {
               </Link>
             </div>
             <p className="mt-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              No complicated setup. Just practical tools for everyday tasks.
+              Free and easy to use in just a few clicks—no desktop install or mandatory sign-up required.
             </p>
           </div>
 
@@ -185,110 +185,111 @@ export function HomePage() {
                   setActiveIndex(-1);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search for a tool (e.g. compress pdf, image compressor, image converter)..."
-                aria-autocomplete="list"
-                aria-controls="home-search-results"
-                className="w-full pl-12 pr-11 py-3.5 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs focus:border-blue-600"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery('');
-                    setActiveIndex(-1);
-                  }}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            {query.trim().length > 0 && (
-              <div
-                id="home-search-results"
-                role="listbox"
-                aria-label="Matching tools"
-                className="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 shadow-lg"
+              placeholder="Search for a tool (e.g. merge pdf, split pdf, compress pdf, jpg to pdf)..."
+              aria-autocomplete="list"
+              aria-controls="home-search-results"
+              className="w-full pl-12 pr-11 py-3.5 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs focus:border-blue-600"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setActiveIndex(-1);
+                }}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               >
-                {searchResults.length > 0 ? (
-                  <>
-                    {searchResults.map((tool, idx) => (
-                      <Link
-                        key={tool.slug}
-                        to={`/tools/${tool.slug}`}
-                        role="option"
-                        aria-selected={idx === activeIndex}
-                        className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors ${
-                          idx === activeIndex
-                            ? 'bg-blue-50 dark:bg-blue-950/50'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                            <ToolIcon name={tool.icon} className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
-                              {tool.name}
-                            </p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                              {tool.description}
-                            </p>
-                          </div>
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {query.trim().length > 0 && (
+            <div
+              id="home-search-results"
+              role="listbox"
+              aria-label="Matching tools"
+              className="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 shadow-lg"
+            >
+              {searchResults.length > 0 ? (
+                <>
+                  {searchResults.map((tool, idx) => (
+                    <Link
+                      key={tool.slug}
+                      to={`/tools/${tool.slug}`}
+                      role="option"
+                      aria-selected={idx === activeIndex}
+                      className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors ${
+                        idx === activeIndex
+                          ? 'bg-blue-50 dark:bg-blue-950/50'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                          <ToolIcon name={tool.icon} className="w-4 h-4" />
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
-                      </Link>
-                    ))}
-                    <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-900/80 rounded-b-xl flex items-center justify-between text-xs">
-                      <span className="text-slate-500 dark:text-slate-400">
-                        Showing {searchResults.length} match{searchResults.length === 1 ? '' : 'es'}
-                      </span>
-                      <Link
-                        to="/tools"
-                        className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
-                      >
-                        View all {TOOLS.length} tools
-                      </Link>
-                    </div>
-                  </>
-                ) : (
-                  <div className="px-4 py-5 text-center space-y-2">
-                    <p className="text-sm text-slate-700 dark:text-slate-200">
-                      No tools matched &ldquo;{query}&rdquo;.
-                    </p>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                            {tool.name}
+                          </p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {tool.description}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+                    </Link>
+                  ))}
+                  <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-900/80 rounded-b-xl flex items-center justify-between text-xs">
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Showing {searchResults.length} match{searchResults.length === 1 ? '' : 'es'}
+                    </span>
                     <Link
                       to="/tools"
-                      className="inline-block text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      Browse all {TOOLS.length} available tools
+                      View all {TOOLS.length} tools
                     </Link>
                   </div>
-                )}
-              </div>
-            )}
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              <span>Quick start:</span>
-              {[
-                { label: 'PDF Compressor', to: '/tools/pdf-compressor' },
-                { label: 'Image Compressor', to: '/tools/image-compressor' },
-                { label: 'Image Converter', to: '/tools/image-converter' },
-                { label: 'Image to PDF', to: '/tools/image-to-pdf' },
-                { label: 'Word Counter', to: '/tools/word-counter' },
-                { label: 'JSON Formatter', to: '/tools/json-formatter' },
-              ].map((shortcut) => (
-                <Link
-                  key={shortcut.to}
-                  to={shortcut.to}
-                  className="font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700"
-                >
-                  {shortcut.label}
-                </Link>
-              ))}
+                </>
+              ) : (
+                <div className="px-4 py-5 text-center space-y-2">
+                  <p className="text-sm text-slate-700 dark:text-slate-200">
+                    No tools matched &ldquo;{query}&rdquo;.
+                  </p>
+                  <Link
+                    to="/tools"
+                    className="inline-block text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    Browse all {TOOLS.length} available tools
+                  </Link>
+                </div>
+              )}
             </div>
+          )}
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <span>Quick start:</span>
+            {[
+              { label: 'Compress PDF', to: '/tools/pdf-compressor' },
+              { label: 'Merge PDF', to: '/tools/merge-pdf' },
+              { label: 'Split PDF', to: '/tools/split-pdf' },
+              { label: 'JPG to PDF', to: '/tools/image-to-pdf' },
+              { label: 'Image Compressor', to: '/tools/image-compressor' },
+              { label: 'Image Converter', to: '/tools/image-converter' },
+              { label: 'JSON Formatter', to: '/tools/json-formatter' },
+            ].map((shortcut) => (
+              <Link
+                key={shortcut.to}
+                to={shortcut.to}
+                className="font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700"
+              >
+                {shortcut.label}
+              </Link>
+            ))}
+          </div>
           </div>
         </div>
       </section>
@@ -325,10 +326,10 @@ export function HomePage() {
               <FileText className="w-5 h-5" aria-hidden="true" />
             </div>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-              Useful Tools for PDF Files
+              Online PDF Tools for Everyday Documents
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              PDF files are convenient for sharing documents, but large files can be difficult to upload, send or store. FileRize&apos;s PDF tools are designed to help with common document tasks, starting with PDF compression. Select the tool that matches your task and follow the instructions shown on its page.
+              Work with PDF files in your browser—free and easy to use in just a few clicks. Compress large PDF documents, merge PDF files in order, split specific pages into separate files, rotate sideways scans, or convert JPG to PDF and PDF to JPG in seconds.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
@@ -336,25 +337,43 @@ export function HomePage() {
               to="/tools/pdf-compressor"
               className="text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Compress PDF online
+              Compress PDF
+            </Link>
+            <Link
+              to="/tools/merge-pdf"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Merge PDF
+            </Link>
+            <Link
+              to="/tools/split-pdf"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Split PDF
+            </Link>
+            <Link
+              to="/tools/rotate-pdf"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Rotate PDF
             </Link>
             <Link
               to="/tools/image-to-pdf"
               className="text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Convert images to PDF
+              JPG &amp; PNG to PDF
             </Link>
             <Link
               to="/tools/pdf-to-image"
               className="text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Export PDF to images
+              PDF to JPG &amp; PNG
             </Link>
             <Link
               to="/pdf-tools"
               className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
             >
-              Explore PDF tools
+              All PDF tools
             </Link>
           </div>
         </div>
@@ -365,10 +384,10 @@ export function HomePage() {
               <ImageIcon className="w-5 h-5" aria-hidden="true" />
             </div>
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-              Practical Tools for Your Images
+              Practical Online Tools for Your Images
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Image files can become large when they contain high-resolution photos or detailed graphics. Use FileRize&apos;s image tools to prepare supported images for websites, online forms, email and everyday sharing. Choose the output settings you need and check the result before downloading.
+              Simplify image editing right in your browser. Compress JPG, PNG, and WebP photos, resize exact pixel dimensions, crop to square or widescreen aspect ratios, and convert image formats for websites, online forms, and sharing.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
@@ -376,7 +395,13 @@ export function HomePage() {
               to="/tools/image-compressor"
               className="text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Compress images online
+              Compress images
+            </Link>
+            <Link
+              to="/tools/image-resizer"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Resize images
             </Link>
             <Link
               to="/tools/image-converter"
@@ -385,10 +410,16 @@ export function HomePage() {
               Convert image formats
             </Link>
             <Link
+              to="/tools/image-cropper"
+              className="text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Crop images
+            </Link>
+            <Link
               to="/image-tools"
               className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
             >
-              Explore image tools
+              All image tools
             </Link>
           </div>
         </div>

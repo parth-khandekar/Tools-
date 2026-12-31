@@ -74,14 +74,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'pdf-tools',
     name: 'PDF Tools',
     shortName: 'PDF',
-    description: 'Create, merge, split, rotate, compress, and export PDF pages directly in your browser.',
+    description: 'Free and easy-to-use online PDF tools to merge, split, rotate, compress, and convert PDF files in your browser.',
     longDescription:
-      'Handle everyday PDF workflows locally in your web browser. Compress oversized PDFs, combine documents, extract page ranges, rotate sideways scans, or convert between PDFs and images.',
+      'Work with PDF files in one place—free and easy to use right in your browser. Merge PDF documents, split PDF pages, compress oversized PDFs, rotate sideways scans, or convert JPG to PDF and PDF to JPG in seconds.',
     icon: 'FileText',
     seo: {
-      title: 'Online PDF Tools – Compress, Merge, Split & Export | FileRize',
+      title: 'Online PDF Tools – Merge, Split, Compress & Convert | FileRize',
       description:
-        'Compress PDF files, combine images into PDF, merge or split documents, rotate pages, and export PDFs to PNG or JPG in your browser with FileRize.',
+        'Free and easy online PDF tools in your browser. Compress PDF files, merge PDFs, split pages, rotate scans, and convert JPG to PDF or PDF to JPG in seconds.',
     },
     choosingGuide:
       'Use PDF Compressor to shrink large PDF attachments, Merge PDF to combine separate documents in sequence, Split PDF to pull specific page ranges or split every page into a ZIP archive, Rotate PDF to fix sideways scans permanently, Image to PDF to build a PDF from JPG or PNG photos, and PDF to PNG / JPG to render pages as standalone images.',
@@ -105,14 +105,14 @@ export const CATEGORIES: CategoryDefinition[] = [
     slug: 'image-tools',
     name: 'Image Tools',
     shortName: 'Image',
-    description: 'Compress, resize, convert, and crop supported images with browser previews.',
+    description: 'Free and easy-to-use online image tools to compress, resize, crop, and convert JPG, PNG, and WebP images.',
     longDescription:
-      'Prepare images for websites, online forms, and sharing. Reduce image file sizes, resize pixel dimensions, crop to aspect ratios, and convert between PNG, JPG, and WebP in your browser.',
+      'Simple browser-based image editing utilities for websites, online forms, and sharing. Compress photos, resize pixel dimensions, crop aspect ratios, and convert between PNG, JPG, and WebP in just a few clicks.',
     icon: 'Image',
     seo: {
       title: 'Online Image Tools – Compress, Resize, Crop & Convert | FileRize',
       description:
-        'Compress photos, resize dimensions, crop aspect ratios, and convert PNG, JPG, and WebP images locally in your browser with FileRize.',
+        'Compress JPG, PNG, and WebP photos, resize pixel dimensions, crop aspect ratios, and convert image formats free and easy in your browser with FileRize.',
     },
     choosingGuide:
       'Pick Image Compressor when your priority is reducing byte size via quality percentage and max dimension caps, Image Resizer when an exact pixel width or height (up to 8000 × 8000 px) is required, Image Converter when you need PNG, JPG, or WebP output formats (or converting a static GIF frame), and Image Cropper when trimming an image to Freeform, 1:1, 4:3, or 16:9 proportions.',
@@ -195,9 +195,9 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'image-to-pdf',
     name: 'Image to PDF',
     category: 'pdf',
-    description: 'Combine JPG and PNG photos into a single cleanly formatted PDF document.',
+    description: 'Convert JPG and PNG images to PDF in seconds—free and easy to combine photos into one ordered PDF document.',
     audience: 'Students, office teams, and anyone submitting scanned receipts or assignments.',
-    keywords: ['jpg to pdf', 'png to pdf', 'photos to pdf', 'convert image pdf', 'scan to pdf'],
+    keywords: ['jpg to pdf', 'png to pdf', 'image to pdf', 'photos to pdf', 'convert image pdf', 'scan to pdf'],
     icon: 'FilePlus2',
     inputFormats: ['PNG', 'JPG / JPEG'],
     outputFormats: ['PDF'],
@@ -205,9 +205,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Image to PDF Converter – Combine JPG & PNG | FileRize',
+      title: 'JPG & PNG to PDF Converter – Images to PDF Online | FileRize',
       description:
-        'Convert JPG and PNG images into a single ordered PDF directly in your browser with FileRize. Choose A4, US Letter, or Fit to Image sizing and page margins.',
+        'Convert JPG and PNG images to PDF in seconds. Free and easy browser tool to combine photos into ordered PDF documents with A4, Letter, or Fit sizing.',
     },
     howToSteps: [
       'Select or drop up to 30 PNG or JPG / JPEG images (max 25 MB per file) into the uploader.',
@@ -257,9 +257,9 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'merge-pdf',
     name: 'Merge PDF',
     category: 'pdf',
-    description: 'Combine multiple PDF files into one ordered document in seconds.',
+    description: 'Combine PDF files in the order you want with a free, easy browser tool—merge up to 20 PDF documents in seconds.',
     audience: 'Professionals, students, and teams assembling reports or multi-part packets.',
-    keywords: ['combine pdf', 'join pdf', 'append pdf', 'merge documents'],
+    keywords: ['merge pdf', 'combine pdf files', 'join pdf', 'append pdf', 'merge documents'],
     icon: 'Files',
     inputFormats: ['PDF'],
     outputFormats: ['PDF'],
@@ -267,9 +267,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Merge PDF Files Online – Combine Documents | FileRize',
+      title: 'Merge PDF Files Online – Free PDF Combiner | FileRize',
       description:
-        'Combine 2 to 20 PDF files into a single ordered PDF directly in your browser with FileRize without uploading documents.',
+        'Merge PDF files in the order you want—free and easy in your browser. Combine 2 to 20 PDF documents into one clean file in seconds without server uploads.',
     },
     howToSteps: [
       'Add two or more unencrypted PDF files (up to 50 MB per file, max 20 files) from your device.',
@@ -318,9 +318,9 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'split-pdf',
     name: 'Split PDF',
     category: 'pdf',
-    description: 'Extract specific page ranges or split every page into separate PDF files.',
+    description: 'Separate one page or a whole range into independent PDF files directly in your browser in just a few clicks.',
     audience: 'Anyone who needs to pull a chapter, invoice, or single page from a larger PDF.',
-    keywords: ['extract pdf pages', 'separate pdf', 'cut pdf', 'page range pdf'],
+    keywords: ['split pdf', 'extract pdf pages', 'separate pdf', 'cut pdf', 'page range pdf'],
     icon: 'Scissors',
     inputFormats: ['PDF'],
     outputFormats: ['PDF', 'ZIP (multiple PDFs)'],
@@ -328,9 +328,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Split PDF Online – Extract Pages & Ranges | FileRize',
+      title: 'Split PDF Online – Extract PDF Pages Free | FileRize',
       description:
-        'Extract custom page ranges into a new PDF or split every page into individual PDFs packaged in a ZIP archive locally in your browser with FileRize.',
+        'Separate one page or a whole set into independent PDF files. Extract custom page ranges or split every page into a ZIP archive free in your browser.',
     },
     howToSteps: [
       'Select or drop a single PDF document (up to 50 MB) to inspect its total page count.',
@@ -389,9 +389,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Rotate PDF Pages Online – Fix Orientation | FileRize',
+      title: 'Rotate PDF Pages Online – Fix PDF Orientation | FileRize',
       description:
-        'Rotate all pages or selected page ranges in a PDF by 90, 180, or 270 degrees permanently in your browser with FileRize.',
+        'Rotate PDF pages 90, 180, or 270 degrees in just a few clicks. Fix upside-down or sideways PDF documents permanently in your browser.',
     },
     howToSteps: [
       'Select or drop the PDF document you want to reorient (max 50 MB) to inspect its total page count.',
@@ -435,9 +435,9 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-to-image',
     name: 'PDF to PNG / JPG',
     category: 'pdf',
-    description: 'Render PDF pages into crisp PNG or JPG images with adjustable resolution.',
+    description: 'Convert PDF to JPG or PNG images in seconds with crisp 1x, 1.5x, or 2x resolution directly in your browser.',
     audience: 'Designers, presenters, and students turning document pages into shareable images.',
-    keywords: ['pdf to png', 'pdf to jpg', 'render pdf', 'export pdf images'],
+    keywords: ['pdf to jpg', 'pdf to png', 'render pdf', 'export pdf images'],
     icon: 'FileImage',
     inputFormats: ['PDF'],
     outputFormats: ['PNG', 'JPG', 'ZIP'],
@@ -445,9 +445,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'PDF to PNG & JPG Converter – Export Pages | FileRize',
+      title: 'PDF to JPG & PNG Converter – Export PDF Pages | FileRize',
       description:
-        'Convert PDF pages to PNG or JPG images locally in your browser with FileRize. Pick 1x, 1.5x, or 2x scale, preview pages, and save individually or as a ZIP.',
+        'Convert PDF to JPG or PNG images in seconds. Preview pages at 1x, 1.5x, or 2x scale and download individually or as a ZIP free in your browser.',
     },
     howToSteps: [
       'Select or drop a single PDF document (up to 50 MB) from your device.',
@@ -516,9 +516,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Compress PDF Online – Reduce PDF File Size | FileRize',
+      title: 'Compress PDF Online – Reduce PDF File Size Free | FileRize',
       description:
-        'Compress a PDF online with FileRize. Choose available compression settings, reduce file size and review the output before downloading your optimized PDF.',
+        'Compress PDF files in your browser to reduce file size while balancing quality. Pick a preset or target KB/MB size and inspect readability before saving.',
     },
     howToSteps: [
       'Open the PDF compressor and choose or drop a PDF from your device (up to 100 MB).',
@@ -628,9 +628,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: true,
     processingMode: 'browser',
     seo: {
-      title: 'Compress Images Online – Reduce Image Size | FileRize',
+      title: 'Compress Images Online – Reduce JPG, PNG & WebP Size | FileRize',
       description:
-        'Compress images online with FileRize. Reduce supported image file sizes, adjust available quality settings and review the result before downloading.',
+        'Compress JPG, PNG, and WebP images online in your browser. Adjust quality, cap max dimensions, and reduce photo file size before downloading.',
     },
     howToSteps: [
       'Open the image compressor and choose or drop a PNG, JPG, or WebP image (up to 25 MB).',
@@ -784,9 +784,9 @@ export const TOOLS: ToolDefinition[] = [
     isFeatured: false,
     processingMode: 'browser',
     seo: {
-      title: 'Image Converter Online – Convert Image Formats | FileRize',
+      title: 'Image Converter Online – PNG, JPG & WebP | FileRize',
       description:
-        'Convert images between the formats supported by FileRize. Choose an image, select an output format and download the converted file.',
+        'Convert PNG, JPG, WebP, and static GIF images in just a few clicks. Switch formats, adjust quality, and pick JPG background fills in your browser.',
     },
     howToSteps: [
       'Select a PNG, JPG, WebP, or GIF image (up to 25 MB) from your device.',
